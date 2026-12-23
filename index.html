@@ -1,0 +1,4679 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="slate">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>TypeFlow — Minimalist & High-Performance Typing Speed Platform</title>
+  <meta name="description" content="A clean, modern, and friendly typing speed test with authentic mechanical switch audio, live metrics, customizable themes, and in-depth performance analytics.">
+  
+  <!-- Favicon SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563eb'><path d='M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z'/></svg>">
+
+  <!-- Google Fonts with Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+/* ==========================================================================
+   TypeFlow — Comprehensive Embedded Stylesheet
+   ========================================================================== */
+
+:root, [data-theme="slate"] {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #f1f5f9;
+  --bg-pill: #f1f5f9;
+  --bg-pill-active: #2563eb;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-sub: #94a3b8;
+  --accent-primary: #2563eb;
+  --accent-secondary: #1d4ed8;
+  --accent-error: #dc2626;
+  --accent-error-extra: #991b1b;
+  --caret-color: #2563eb;
+  --border-color: #e2e8f0;
+  --border-subtle: #cbd5e1;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 14px -2px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 30px -4px rgba(15, 23, 42, 0.12);
+  --overlay-bg: rgba(248, 250, 252, 0.75);
+}
+
+[data-theme="cream"] {
+  --bg-primary: #faf8f5;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #f4efe6;
+  --bg-pill: #f2ebe0;
+  --bg-pill-active: #d97706;
+  --text-primary: #292524;
+  --text-secondary: #57534e;
+  --text-sub: #a8a29e;
+  --accent-primary: #d97706;
+  --accent-secondary: #b45309;
+  --accent-error: #e11d48;
+  --accent-error-extra: #9f1239;
+  --caret-color: #d97706;
+  --border-color: #e7e0d3;
+  --border-subtle: #d6ccbe;
+  --shadow-sm: 0 1px 3px rgba(41, 37, 36, 0.04);
+  --shadow-md: 0 4px 14px -2px rgba(41, 37, 36, 0.07);
+  --shadow-lg: 0 12px 30px -4px rgba(41, 37, 36, 0.1);
+  --overlay-bg: rgba(250, 248, 245, 0.75);
+}
+
+[data-theme="matcha"] {
+  --bg-primary: #f2f7f4;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #e5efe9;
+  --bg-pill: #e5efe9;
+  --bg-pill-active: #15803d;
+  --text-primary: #143224;
+  --text-secondary: #3d6350;
+  --text-sub: #86a896;
+  --accent-primary: #15803d;
+  --accent-secondary: #166534;
+  --accent-error: #e11d48;
+  --accent-error-extra: #9f1239;
+  --caret-color: #15803d;
+  --border-color: #d0e3d7;
+  --border-subtle: #bcd6c6;
+  --shadow-sm: 0 1px 3px rgba(20, 50, 36, 0.04);
+  --shadow-md: 0 4px 14px -2px rgba(20, 50, 36, 0.07);
+  --shadow-lg: 0 12px 30px -4px rgba(20, 50, 36, 0.1);
+  --overlay-bg: rgba(242, 247, 244, 0.75);
+}
+
+[data-theme="carbon"] {
+  --bg-primary: #18181c;
+  --bg-secondary: #222228;
+  --bg-card: #282832;
+  --bg-input: #121215;
+  --bg-pill: #2a2a34;
+  --bg-pill-active: #e2b714;
+  --text-primary: #f1f1f5;
+  --text-secondary: #a0a0b2;
+  --text-sub: #5c5c6f;
+  --accent-primary: #e2b714;
+  --accent-secondary: #ffd54f;
+  --accent-error: #ca4754;
+  --accent-error-extra: #7e2a33;
+  --caret-color: #e2b714;
+  --border-color: rgba(255, 255, 255, 0.09);
+  --border-subtle: rgba(255, 255, 255, 0.16);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+  --overlay-bg: rgba(24, 24, 28, 0.7);
+}
+
+[data-theme="cyberpunk"] {
+  --bg-primary: #0b0d14;
+  --bg-secondary: #141824;
+  --bg-card: #1c2234;
+  --bg-input: #08090f;
+  --bg-pill: #1f273b;
+  --bg-pill-active: #00f2fe;
+  --text-primary: #f8fafc;
+  --text-secondary: #38bdf8;
+  --text-sub: #475569;
+  --accent-primary: #00f2fe;
+  --accent-secondary: #ec4899;
+  --accent-error: #f43f5e;
+  --accent-error-extra: #9f1239;
+  --caret-color: #00f2fe;
+  --border-color: rgba(0, 242, 254, 0.2);
+  --border-subtle: rgba(0, 242, 254, 0.35);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px rgba(0, 242, 254, 0.15);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.7);
+  --overlay-bg: rgba(11, 13, 20, 0.75);
+}
+
+[data-theme="nord"] {
+  --bg-primary: #242933;
+  --bg-secondary: #2e3440;
+  --bg-card: #3b4252;
+  --bg-input: #1d212a;
+  --bg-pill: #3b4252;
+  --bg-pill-active: #88c0d0;
+  --text-primary: #eceff4;
+  --text-secondary: #88c0d0;
+  --text-sub: #616e88;
+  --accent-primary: #88c0d0;
+  --accent-secondary: #81a1c1;
+  --accent-error: #bf616a;
+  --accent-error-extra: #72343a;
+  --caret-color: #88c0d0;
+  --border-color: rgba(136, 192, 208, 0.18);
+  --border-subtle: rgba(136, 192, 208, 0.3);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --overlay-bg: rgba(36, 41, 51, 0.75);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+input, textarea, select {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 32px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 20px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.brand-logo:hover {
+  opacity: 0.85;
+}
+
+.brand-icon-box {
+  width: 36px;
+  height: 36px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.brand-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--accent-primary);
+}
+
+.brand-text {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.brand-name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+}
+
+.brand-accent {
+  color: var(--accent-primary);
+}
+
+.brand-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-primary);
+  background: var(--bg-input);
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+  transform: translateY(-1px);
+}
+
+.nav-btn.icon-only {
+  padding: 7px 9px;
+}
+
+.ctrl-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.pb-badge {
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 10px;
+  margin-left: 2px;
+}
+
+.sound-control-wrapper {
+  display: inline-flex;
+  align-items: stretch;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sound-main-btn {
+  border: none;
+  box-shadow: none;
+  border-radius: 8px 0 0 8px;
+  padding: 7px 10px;
+}
+
+.sound-arrow-btn {
+  border: none;
+  box-shadow: none;
+  border-left: 1px solid var(--border-color);
+  border-radius: 0 8px 8px 0;
+  padding: 7px 6px;
+}
+
+.sound-arrow-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.dropdown-control {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 210px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: var(--shadow-lg);
+  z-index: 100;
+}
+
+.dropdown-control.open .dropdown-menu {
+  display: block;
+}
+
+.menu-item {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-item:hover {
+  background: var(--bg-input);
+  color: var(--text-primary);
+}
+
+.menu-item.active {
+  background: var(--bg-input);
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.menu-divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 4px 0;
+}
+
+.test-arena {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 0;
+  position: relative;
+}
+
+.config-bar {
+  display: flex;
+  align-items: center;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: 30px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-md);
+  transition: opacity 0.25s ease;
+}
+
+.config-section {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pill-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.pill-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-input);
+}
+
+.pill-btn.active {
+  background: var(--bg-pill-active);
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.pill-symbol {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+}
+
+.pill-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.config-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border-color);
+  margin: 0 8px;
+}
+
+.live-ticker {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+  min-height: 44px;
+}
+
+.ticker-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--accent-primary);
+  min-width: 50px;
+}
+
+.ticker-stat {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.ticker-val {
+  color: var(--text-primary);
+}
+
+.ticker-unit {
+  font-size: 14px;
+  color: var(--text-sub);
+  margin-left: 2px;
+}
+
+.typing-container {
+  width: 100%;
+  max-width: 980px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px 28px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  outline: none;
+  cursor: text;
+  min-height: 180px;
+}
+
+.words-wrapper {
+  position: relative;
+  height: 144px; /* 3 lines (48px line height * 3) */
+  overflow: hidden;
+  user-select: none;
+}
+
+.words-stream {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0;
+  row-gap: 0;
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  font-size: 27px;
+  line-height: 48px;
+  letter-spacing: 0.5px;
+  transition: transform 0.15s ease-out;
+  position: relative;
+}
+
+.word {
+  display: inline-flex;
+  margin-right: 14px;
+  position: relative;
+}
+
+.letter {
+  display: inline-block;
+  color: var(--text-sub);
+  position: relative;
+  transition: color 0.06s ease;
+}
+
+.letter.correct {
+  color: var(--text-primary);
+}
+
+.letter.incorrect {
+  color: var(--accent-error);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-error);
+  text-underline-offset: 4px;
+}
+
+.letter.extra {
+  color: var(--accent-error-extra);
+  opacity: 0.85;
+}
+
+.caret {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+  transition: left 0.08s cubic-bezier(0.2, 0.8, 0.4, 1), top 0.1s ease;
+}
+
+.caret.caret-line {
+  width: 3px;
+  height: 32px;
+  background-color: var(--caret-color);
+  border-radius: 2px;
+  animation: caretPulse 1s infinite ease-in-out;
+}
+
+.caret.caret-block {
+  width: 16px;
+  height: 32px;
+  background-color: var(--caret-color);
+  opacity: 0.4;
+  border-radius: 2px;
+  animation: caretPulse 1s infinite ease-in-out;
+}
+
+.caret.caret-underline {
+  width: 16px;
+  height: 3.5px;
+  background-color: var(--caret-color);
+  border-radius: 2px;
+  transform: translateY(28px);
+  animation: caretPulse 1s infinite ease-in-out;
+}
+
+.caret.typing {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes caretPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.quote-citation {
+  margin-top: 14px;
+  text-align: right;
+  font-family: 'Inter', sans-serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--text-secondary);
+  min-height: 22px;
+}
+
+.focus-overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-bg);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 16px;
+  z-index: 20;
+  cursor: pointer;
+  justify-content: center;
+  align-items: center;
+}
+
+.typing-container.unfocused .focus-overlay {
+  display: flex;
+}
+
+.focus-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--bg-secondary);
+  padding: 12px 24px;
+  border-radius: 30px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+}
+
+.focus-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-primary);
+}
+
+.restart-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.restart-action-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 24px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.restart-action-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+  transform: translateY(-1px);
+}
+
+.restart-svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+}
+
+.restart-action-btn:hover .restart-svg {
+  transform: rotate(-60deg);
+}
+
+.shortcut-tip {
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+kbd {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.results-container {
+  width: 100%;
+  max-width: 900px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 32px 36px;
+  box-shadow: var(--shadow-lg);
+  animation: fadeInResults 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInResults {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pb-celebration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  padding: 10px 18px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.pb-trophy { font-size: 20px; }
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+
+.stat-hero { display: flex; gap: 36px; }
+
+.hero-metric { display: flex; flex-direction: column; }
+
+.hero-metric .metric-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-sub);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hero-metric .metric-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-primary);
+}
+
+.hero-metric.secondary-stat .metric-value {
+  color: var(--text-primary);
+}
+
+.hero-metric .metric-unit {
+  font-size: 28px;
+  color: var(--text-sub);
+  font-weight: 500;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 24px;
+  background: var(--bg-input);
+  padding: 18px 22px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.grid-card { display: flex; flex-direction: column; }
+
+.card-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-sub);
+  font-weight: 600;
+}
+
+.card-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.chars-breakdown { font-size: 17px; }
+.char-corr { color: var(--accent-primary); }
+.char-incorr { color: var(--accent-error); }
+.char-extra { color: var(--accent-error-extra); }
+.char-miss { color: var(--text-sub); }
+
+.tier-badge-container { display: flex; margin-bottom: 20px; }
+
+.tier-badge {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--accent-primary);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.chart-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.chart-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-color { width: 10px; height: 10px; border-radius: 2px; }
+.legend-color.net-color { background: var(--accent-primary); }
+.legend-color.raw-color { background: var(--text-sub); }
+.legend-color.err-color { background: var(--accent-error); border-radius: 50%; }
+
+.canvas-box { width: 100%; height: 180px; position: relative; }
+#performance-chart { width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+.results-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.action-btn svg { width: 16px; height: 16px; }
+
+.action-btn:hover {
+  border-color: var(--border-subtle);
+  transform: translateY(-1px);
+}
+
+.action-btn.primary {
+  background: var(--accent-primary);
+  color: #ffffff;
+  border-color: var(--accent-primary);
+}
+
+.action-btn.primary:hover {
+  background: var(--accent-secondary);
+}
+
+body.zen-active .app-header,
+body.zen-active .config-bar,
+body.zen-active .restart-row,
+body.zen-active .app-footer,
+body.zen-active .live-ticker {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.footer-left { display: flex; align-items: center; gap: 12px; }
+
+.footer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-sub);
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.footer-btn:hover { color: var(--text-primary); }
+.footer-status { font-weight: 500; color: var(--text-secondary); }
+.footer-sep { color: var(--border-color); }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+  padding: 20px;
+}
+
+.modal-backdrop.hidden { display: none; }
+
+.modal-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 620px;
+  box-shadow: var(--shadow-lg);
+  animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-title { font-size: 17px; font-weight: 600; color: var(--text-primary); }
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--text-sub);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-close:hover { color: var(--text-primary); }
+
+.modal-body {
+  padding: 24px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-primary);
+}
+
+.btn-primary {
+  background: var(--accent-primary);
+  color: #ffffff;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 9px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-input);
+  color: var(--text-primary);
+}
+
+.pbs-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.pb-tile {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.pb-tile-label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-sub);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.pb-tile-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.table-container { overflow-x: auto; }
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.history-table th {
+  padding: 10px 12px;
+  color: var(--text-sub);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.history-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-color);
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+
+.history-table td.wpm-cell {
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+.history-table td.mode-cell {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.history-table td.date-cell {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.history-table td.raw-sub {
+  font-size: 11px;
+  color: var(--text-sub);
+}
+
+.history-table th.actions-col,
+.history-table td.actions-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Auth, User Menu, Save Status & Leaderboard Styles */
+.nav-btn.auth-btn {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.nav-btn.auth-btn:hover {
+  background: var(--accent-secondary);
+  border-color: var(--accent-secondary);
+  color: #ffffff;
+}
+
+.nav-btn.user-chip {
+  color: var(--text-primary);
+  font-weight: 600;
+  border-color: var(--border-subtle);
+}
+
+.user-avatar-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.user-chip-name {
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu-item-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  text-align: left;
+}
+
+.menu-item-btn.danger {
+  color: var(--accent-error);
+}
+
+.menu-item-btn.danger:hover {
+  background: rgba(220, 38, 38, 0.08);
+  color: var(--accent-error);
+}
+
+.menu-user-meta {
+  padding: 8px 12px 6px;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.menu-user-meta strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: 13px;
+  margin-bottom: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-user-meta span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.score-save-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.score-save-status.is-saved {
+  border-color: rgba(21, 128, 61, 0.35);
+  background: rgba(21, 128, 61, 0.08);
+  color: var(--text-primary);
+}
+
+.score-save-status.is-error {
+  border-color: rgba(220, 38, 38, 0.35);
+  background: rgba(220, 38, 38, 0.08);
+  color: var(--accent-error);
+}
+
+.inline-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-primary);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.inline-link-btn:hover {
+  color: var(--accent-secondary);
+}
+
+.modal-card.modal-narrow {
+  max-width: 440px;
+}
+
+.modal-card.modal-wide {
+  max-width: 720px;
+}
+
+.modal-footer.space-between {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--bg-input);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 18px;
+}
+
+.auth-tab {
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.auth-tab:hover {
+  color: var(--text-primary);
+}
+
+.auth-tab.active {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.form-input {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-hint {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.form-error {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  color: var(--accent-error);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.form-submit-btn {
+  width: 100%;
+  background: var(--accent-primary);
+  color: #ffffff;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+  margin-top: 4px;
+}
+
+.form-submit-btn:hover:not(:disabled) {
+  background: var(--accent-secondary);
+}
+
+.form-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-helper-note {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-sub);
+  text-align: center;
+}
+
+.account-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.account-banner strong {
+  color: var(--text-primary);
+}
+
+.btn-primary-sm {
+  background: var(--accent-primary);
+  color: #ffffff;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-primary-sm:hover {
+  background: var(--accent-secondary);
+}
+
+.btn-danger-outline {
+  background: transparent;
+  color: var(--accent-error);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-danger-outline:hover {
+  background: rgba(220, 38, 38, 0.08);
+}
+
+.row-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-sub);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.row-delete-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.row-delete-btn:hover:not(:disabled) {
+  color: var(--accent-error);
+  border-color: rgba(220, 38, 38, 0.45);
+  background: rgba(220, 38, 38, 0.06);
+}
+
+.row-delete-btn.confirming {
+  color: #ffffff;
+  background: var(--accent-error);
+  border-color: var(--accent-error);
+}
+
+.row-delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.leaderboard-note {
+  font-size: 13px;
+  color: var(--text-sub);
+  margin-bottom: 16px;
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.leaderboard-table th {
+  padding: 10px 14px;
+  color: var(--text-sub);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.leaderboard-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.leaderboard-table tr.lb-row-me {
+  background: var(--bg-input);
+}
+
+.leaderboard-table th.wpm-col,
+.leaderboard-table td.lb-wpm {
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: var(--accent-primary);
+  font-size: 16px;
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.rank-badge.rank-1 {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #f59e0b;
+}
+
+.rank-badge.rank-2 {
+  background: #e2e8f0;
+  color: #334155;
+  border-color: #94a3b8;
+}
+
+.rank-badge.rank-3 {
+  background: #ffedd5;
+  color: #9a3412;
+  border-color: #fb923c;
+}
+
+.lb-player-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.lb-you-pill {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.state-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  font-size: 14px;
+  color: var(--text-sub);
+  text-align: center;
+}
+
+.state-banner.is-error {
+  color: var(--accent-error);
+}
+
+.loading-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--accent-primary);
+  border-radius: 50%;
+  animation: tfSpin 0.7s linear infinite;
+}
+
+@keyframes tfSpin {
+  to { transform: rotate(360deg); }
+}
+
+.empty-table {
+  text-align: center;
+  color: var(--text-sub);
+  padding: 24px !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.modal-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+#custom-text-input {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 14px;
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+}
+
+#custom-text-input:focus { border-color: var(--accent-primary); }
+
+.shortcuts-list { display: flex; flex-direction: column; gap: 14px; }
+
+.shortcut-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.shortcut-desc { font-size: 14px; color: var(--text-primary); }
+
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-secondary);
+  color: var(--accent-primary);
+  border: 1px solid var(--border-color);
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  z-index: 300;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 15px);
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 768px) {
+  .app-wrapper { padding: 16px; }
+  .config-bar { flex-wrap: wrap; justify-content: center; border-radius: 16px; }
+  .words-stream { font-size: 21px; line-height: 40px; }
+  .words-wrapper { height: 120px; }
+  .results-header { flex-direction: column; gap: 20px; }
+  .pbs-container { grid-template-columns: repeat(2, 1fr); }
+}
+  </style>
+</head>
+<body>
+  <!-- Hidden Keystroke Input -->
+  <input type="text" id="words-input" class="visually-hidden" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="brand-logo" id="brand-logo" title="TypeFlow — Reset Test">
+          <div class="brand-icon-box">
+            <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4 5h16c1.1 0 2 .9 2 2v10c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V7c0-1.1.9-2 2-2zm0 2v10h16V7H4zm2 2h2v2H6V9zm3 0h2v2H9V9zm3 0h2v2h-2V9zm3 0h2v2h-2V9zm-9 3h2v2H6v-2zm3 0h2v2H9v-2zm3 0h2v2h-2v-2zm3 0h2v2h-2v-2zm-6 3h6v1H9v-1z"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Type<span class="brand-accent">Flow</span></span>
+            <span class="brand-tag">APP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Controls -->
+      <div class="header-controls">
+        <!-- Sound Profile Picker (Click to cycle, click dropdown to choose) -->
+        <div class="sound-control-wrapper">
+          <button class="nav-btn sound-main-btn" id="sound-cycle-btn" title="Click to test & cycle sound effect">
+            <span id="sound-icon-symbol">🔊</span>
+            <span id="sound-label">Thock</span>
+          </button>
+          <div class="dropdown-control" id="sound-dropdown">
+            <button class="nav-btn sound-arrow-btn" id="sound-arrow-btn" title="Choose sound effect">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="dropdown-menu" id="sound-menu">
+              <div class="menu-item active" data-sound="thock">🔊 Thock (Deep Creamy)</div>
+              <div class="menu-item" data-sound="clicky">⚡ Clicky (MX Blue)</div>
+              <div class="menu-item" data-sound="typewriter">⌨️ Vintage Typewriter</div>
+              <div class="menu-item" data-sound="bubble">🫧 Bubble Pop</div>
+              <div class="menu-item" data-sound="arcade">👾 Retro Arcade</div>
+              <div class="menu-divider"></div>
+              <div class="menu-item" data-sound="off">🔇 Mute / Silent</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- One-Click Light/Dark Quick Toggle -->
+        <button class="nav-btn" id="quick-theme-toggle" title="Toggle Light / Dark mode">
+          <span id="theme-toggle-icon">🌙</span>
+        </button>
+
+        <!-- Full Theme Selector Dropdown -->
+        <div class="dropdown-control" id="theme-dropdown">
+          <button class="nav-btn" id="theme-btn" title="Select Color Theme">
+            <svg class="ctrl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+            <span id="theme-label">Light Slate</span>
+          </button>
+          <div class="dropdown-menu" id="theme-menu">
+            <div class="menu-item active" data-theme="slate">☀️ Clean Light Slate (Default)</div>
+            <div class="menu-item" data-theme="cream">🥛 Warm Cream & Sand</div>
+            <div class="menu-item" data-theme="matcha">🍵 Matcha Forest (Pastel)</div>
+            <div class="menu-divider"></div>
+            <div class="menu-item" data-theme="carbon">🌙 Midnight Carbon</div>
+            <div class="menu-item" data-theme="cyberpunk">⚡ Cyberpunk Neon</div>
+            <div class="menu-item" data-theme="nord">❄️ Nordic Glacier</div>
+          </div>
+        </div>
+
+        <!-- Caret Style Picker -->
+        <button class="nav-btn" id="caret-style-btn" title="Switch Caret Style (Line, Block, Underline)">
+          <svg class="ctrl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="4" x2="12" y2="20"></line>
+          </svg>
+          <span id="caret-label">Line</span>
+        </button>
+
+        <!-- Leaderboard Button (public, visible to everyone) -->
+        <button class="nav-btn" id="leaderboard-btn" title="View Top 10 Leaderboard">
+          <svg class="ctrl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"></path>
+            <path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"></path>
+          </svg>
+          <span>Leaderboard</span>
+        </button>
+
+        <!-- My History Button -->
+        <button class="nav-btn" id="history-btn" title="View My History & Stats">
+          <svg class="ctrl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>History</span>
+          <span class="pb-badge" id="header-pb-badge" title="All-time Best WPM">0 WPM</span>
+        </button>
+
+        <!-- Auth Controls: Logged-out Sign In Button OR Logged-in User Menu -->
+        <button class="nav-btn auth-btn" id="auth-open-btn" title="Sign in or create an account">
+          <svg class="ctrl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <polyline points="10 17 15 12 10 7"></polyline>
+            <line x1="15" y1="12" x2="3" y2="12"></line>
+          </svg>
+          <span>Log In</span>
+        </button>
+
+        <div class="dropdown-control hidden" id="user-menu-dropdown">
+          <button class="nav-btn user-chip" id="user-menu-btn" aria-haspopup="menu" aria-expanded="false" title="Account menu">
+            <span class="user-avatar-dot" id="header-user-initial">U</span>
+            <span class="user-chip-name" id="header-username">User</span>
+          </button>
+          <div class="dropdown-menu" id="user-menu" role="menu">
+            <div class="menu-user-meta">
+              <strong id="menu-username-display">User</strong>
+              <span id="menu-email-display"></span>
+            </div>
+            <div class="menu-divider"></div>
+            <button type="button" class="menu-item menu-item-btn" id="menu-history-btn" role="menuitem">My History</button>
+            <button type="button" class="menu-item menu-item-btn" id="menu-leaderboard-btn" role="menuitem">Leaderboard</button>
+            <div class="menu-divider"></div>
+            <button type="button" class="menu-item menu-item-btn danger" id="logout-menu-btn" role="menuitem">Log Out</button>
+          </div>
+        </div>
+
+        <!-- Zen Mode Button -->
+        <button class="nav-btn icon-only" id="zen-btn" title="Zen Mode (Hide distracting UI)">
+          <svg class="ctrl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Arena -->
+    <main class="test-arena">
+      <!-- Test Navigation / Config Bar -->
+      <nav class="config-bar" id="config-bar">
+        <!-- Modifiers (Punctuation & Numbers) -->
+        <div class="config-section modifiers-section">
+          <button class="pill-btn modifier-pill" id="toggle-punct" title="Include punctuation">
+            <span class="pill-symbol">@</span>
+            <span>punctuation</span>
+          </button>
+          <button class="pill-btn modifier-pill" id="toggle-nums" title="Include numbers">
+            <span class="pill-symbol">#</span>
+            <span>numbers</span>
+          </button>
+        </div>
+
+        <div class="config-sep"></div>
+
+        <!-- Test Mode Selector -->
+        <div class="config-section mode-section">
+          <button class="pill-btn mode-pill active" data-mode="time">
+            <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>time</span>
+          </button>
+          <button class="pill-btn mode-pill" data-mode="words">
+            <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 7V4h16v3M9 20h6M12 4v16"></path>
+            </svg>
+            <span>words</span>
+          </button>
+          <button class="pill-btn mode-pill" data-mode="quote">
+            <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2H4c-1.25 0-2 .75-2 2v6c0 1.25.75 2 2 2 0 4-1 6-1 8zm13 0c3 0 7-1 7-8V5c0-1.25-.75-2-2-2h-4c-1.25 0-2 .75-2 2v6c0 1.25.75 2 2 2 0 4-1 6-1 8z"></path>
+            </svg>
+            <span>quote</span>
+          </button>
+          <button class="pill-btn mode-pill" data-mode="custom">
+            <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+            <span>custom</span>
+          </button>
+        </div>
+
+        <div class="config-sep"></div>
+
+        <!-- Mode Sub-options (Time 15/30/60/120 or Words 10/25/50/100) -->
+        <div class="config-section sub-section" id="sub-options">
+          <!-- Populated dynamically -->
+        </div>
+      </nav>
+
+      <!-- Live Stats Ticker -->
+      <div class="live-ticker" id="live-ticker">
+        <div class="ticker-badge timer-badge" id="ticker-counter">30</div>
+        <div class="ticker-stat">
+          <span class="ticker-val" id="live-wpm-val">0</span>
+          <span class="ticker-unit">wpm</span>
+        </div>
+        <div class="ticker-stat">
+          <span class="ticker-val" id="live-acc-val">100</span>
+          <span class="ticker-unit">% acc</span>
+        </div>
+      </div>
+
+      <!-- Typing Container -->
+      <section class="typing-container" id="typing-container" tabindex="0">
+        <!-- Animated Caret Indicator -->
+        <div class="caret caret-line" id="caret"></div>
+
+        <!-- Words Stream Viewport -->
+        <div class="words-wrapper" id="words-wrapper">
+          <div class="words-stream" id="words-stream">
+            <!-- Dynamic words rendered here -->
+          </div>
+        </div>
+
+        <!-- Author citation for Quote mode -->
+        <div class="quote-citation" id="quote-citation"></div>
+
+        <!-- Focus Blur Overlay -->
+        <div class="focus-overlay" id="focus-overlay">
+          <div class="focus-notice">
+            <svg class="focus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-2h2zm0-4h-2V7h2z"/>
+            </svg>
+            <span>Click or press any key to focus</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Restart & Instructions -->
+      <div class="restart-row">
+        <button class="restart-action-btn" id="restart-btn" title="Restart test">
+          <svg class="restart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M23 4v6h-6"></path>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span>Restart Test</span>
+        </button>
+        <div class="shortcut-tip">
+          <kbd>tab</kbd> + <kbd>enter</kbd> to restart &bull; <kbd>esc</kbd> to reset &bull; start typing to begin
+        </div>
+      </div>
+
+      <!-- Results Card -->
+      <section class="results-container hidden" id="results-container">
+        <!-- Personal Best Celebration -->
+        <div class="pb-celebration hidden" id="pb-celebration">
+          <span class="pb-trophy">🏆</span>
+          <span class="pb-msg">NEW PERSONAL BEST! You set a new high score!</span>
+        </div>
+
+        <div class="results-header">
+          <!-- Primary Headline Stats -->
+          <div class="stat-hero">
+            <div class="hero-metric primary-stat">
+              <span class="metric-label">wpm</span>
+              <span class="metric-value" id="res-wpm">0</span>
+            </div>
+            <div class="hero-metric secondary-stat">
+              <span class="metric-label">accuracy</span>
+              <span class="metric-value"><span id="res-acc">0</span><span class="metric-unit">%</span></span>
+            </div>
+          </div>
+
+          <!-- Secondary Detailed Grid -->
+          <div class="stat-grid">
+            <div class="grid-card">
+              <span class="card-label">raw wpm</span>
+              <span class="card-value" id="res-raw">0</span>
+            </div>
+            <div class="grid-card">
+              <span class="card-label">consistency</span>
+              <span class="card-value"><span id="res-consistency">0</span>%</span>
+            </div>
+            <div class="grid-card">
+              <span class="card-label">characters</span>
+              <span class="card-value chars-breakdown">
+                <span class="char-corr" id="res-corr-chars" title="Correct">0</span>/<span class="char-incorr" id="res-incorr-chars" title="Incorrect">0</span>/<span class="char-extra" id="res-extra-chars" title="Extra">0</span>/<span class="char-miss" id="res-miss-chars" title="Missed">0</span>
+              </span>
+            </div>
+            <div class="grid-card">
+              <span class="card-label">time</span>
+              <span class="card-value"><span id="res-time">0</span>s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Performance Tier Badge -->
+        <div class="tier-badge-container">
+          <div class="tier-badge" id="res-tier-badge">⚡ Intermediate Typist</div>
+        </div>
+
+        <!-- Performance Chart -->
+        <div class="chart-wrapper">
+          <div class="chart-header">
+            <span class="chart-title">WPM & Error Progression</span>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-color net-color"></span> Net WPM</span>
+              <span class="legend-item"><span class="legend-color raw-color"></span> Raw WPM</span>
+              <span class="legend-item"><span class="legend-color err-color"></span> Errors</span>
+            </div>
+          </div>
+          <div class="canvas-box">
+            <canvas id="performance-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Cloud Save Status -->
+        <div class="score-save-status hidden" id="score-save-status" role="status" aria-live="polite"></div>
+
+        <!-- Results Actions -->
+        <div class="results-actions">
+          <button class="action-btn primary" id="next-test-btn" title="Next test">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span>Next Test</span>
+            <kbd>tab</kbd>
+          </button>
+          <button class="action-btn" id="retry-test-btn" title="Repeat with exact same words">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 4v6h6M23 20v-6h-6"></path>
+              <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+            </svg>
+            <span>Repeat Test</span>
+          </button>
+          <button class="action-btn" id="copy-result-btn" title="Copy results summary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copy-text">Share Stats</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-left">
+        <span class="footer-status">🟢 App Ready</span>
+        <span class="footer-sep">&bull;</span>
+        <button class="footer-btn" id="shortcuts-btn">⌨️ Shortcuts</button>
+      </div>
+
+      <div class="footer-right">
+        <span>TypeFlow Platform &bull; Cloud Sync Enabled</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- My History Modal -->
+  <div class="modal-backdrop hidden" id="history-modal" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3 class="modal-title" id="history-modal-title">My History</h3>
+        <button class="modal-close" id="close-history-modal" aria-label="Close history modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="account-banner hidden" id="history-account-banner">
+          <span id="history-account-banner-text">Sign in to save your scores and track your history across devices.</span>
+          <button type="button" class="btn-primary-sm" id="history-signin-btn">Log In / Sign Up</button>
+        </div>
+
+        <div class="pbs-container">
+          <div class="pb-tile">
+            <span class="pb-tile-label">Best WPM</span>
+            <span class="pb-tile-val" id="history-best-wpm">0 WPM</span>
+          </div>
+          <div class="pb-tile">
+            <span class="pb-tile-label">Average WPM</span>
+            <span class="pb-tile-val" id="history-avg-wpm">0 WPM</span>
+          </div>
+          <div class="pb-tile">
+            <span class="pb-tile-label">Tests Done</span>
+            <span class="pb-tile-val" id="history-total-tests">0</span>
+          </div>
+          <div class="pb-tile">
+            <span class="pb-tile-label">Avg Accuracy</span>
+            <span class="pb-tile-val" id="history-avg-acc">0%</span>
+          </div>
+        </div>
+
+        <div class="state-banner hidden" id="history-status"></div>
+
+        <div class="table-container">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Mode</th>
+                <th>WPM</th>
+                <th>Accuracy</th>
+                <th class="actions-col">Delete</th>
+              </tr>
+            </thead>
+            <tbody id="history-table-body">
+              <tr>
+                <td colspan="5" class="empty-table">No completed tests yet. Start typing to record your stats!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer space-between">
+        <div>
+          <button type="button" class="btn-danger-outline hidden" id="history-logout-btn">Log Out</button>
+          <button type="button" class="btn-secondary" id="clear-history-btn">Clear Local History</button>
+        </div>
+        <button type="button" class="btn-primary" id="done-history-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Public Leaderboard Modal -->
+  <div class="modal-backdrop hidden" id="leaderboard-modal" role="dialog" aria-modal="true" aria-labelledby="leaderboard-modal-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3 class="modal-title" id="leaderboard-modal-title">Leaderboard &mdash; Top 10</h3>
+        <button class="modal-close" id="close-leaderboard-modal" aria-label="Close leaderboard modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="leaderboard-note">Top 10 players by best WPM. Usernames only &mdash; visible to everyone, even without logging in.</p>
+        <div class="state-banner hidden" id="leaderboard-status"></div>
+        <div class="table-container">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Username</th>
+                <th class="wpm-col">Best WPM</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-table-body">
+              <tr>
+                <td colspan="3" class="empty-table">Loading leaderboard...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer space-between">
+        <button type="button" class="btn-secondary" id="refresh-leaderboard-btn">Refresh</button>
+        <button type="button" class="btn-primary" id="done-leaderboard-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal (Log In / Sign Up) -->
+  <div class="modal-backdrop hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card modal-narrow">
+      <div class="modal-header">
+        <h3 class="modal-title" id="auth-modal-title">Log In to TypeFlow</h3>
+        <button class="modal-close" id="close-auth-modal" aria-label="Close auth modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true" aria-controls="login-form">Log In</button>
+          <button type="button" class="auth-tab" id="tab-signup" role="tab" aria-selected="false" aria-controls="signup-form">Sign Up</button>
+        </div>
+
+        <div class="form-error hidden" id="auth-error" role="alert"></div>
+
+        <!-- Log In Form -->
+        <form class="auth-form" id="login-form" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="login-email">Email</label>
+            <input class="form-input" type="email" id="login-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="login-password">Password</label>
+            <input class="form-input" type="password" id="login-password" name="password" autocomplete="current-password" placeholder="Your password" required>
+          </div>
+          <button type="submit" class="form-submit-btn" id="login-submit-btn">Log In</button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form class="auth-form hidden" id="signup-form" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="signup-username">Username</label>
+            <input class="form-input" type="text" id="signup-username" name="username" autocomplete="username" minlength="2" maxlength="24" placeholder="e.g. swift_typist" required>
+            <span class="form-hint">2&ndash;24 characters. Shown publicly on the leaderboard.</span>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="signup-email">Email</label>
+            <input class="form-input" type="email" id="signup-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="signup-password">Password</label>
+            <input class="form-input" type="password" id="signup-password" name="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required>
+          </div>
+          <button type="submit" class="form-submit-btn" id="signup-submit-btn">Create Account</button>
+          <p class="auth-helper-note">No email confirmation required &mdash; start saving scores right away.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Text Modal -->
+  <div class="modal-backdrop hidden" id="custom-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">✏️ Practice Custom Text</h3>
+        <button class="modal-close" id="close-custom-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Type or paste any custom words, code, or article below:</p>
+        <textarea id="custom-text-input" rows="7" placeholder="Type or paste custom text here..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="cancel-custom-btn">Cancel</button>
+        <button class="btn-primary" id="apply-custom-btn">Apply & Practice</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shortcuts Modal -->
+  <div class="modal-backdrop hidden" id="shortcuts-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">⌨️ Keyboard Shortcuts</h3>
+        <button class="modal-close" id="close-shortcuts-modal">&times;</button>
+      </div>
+      <div class="modal-body shortcuts-list">
+        <div class="shortcut-item">
+          <span class="shortcut-desc">Restart test</span>
+          <div class="shortcut-keys"><kbd>tab</kbd> + <kbd>enter</kbd></div>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-desc">Reset / cancel active test</span>
+          <div class="shortcut-keys"><kbd>esc</kbd></div>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-desc">Next test on result screen</span>
+          <div class="shortcut-keys"><kbd>tab</kbd> or <kbd>enter</kbd></div>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-desc">Toggle Zen mode</span>
+          <div class="shortcut-keys"><kbd>shift</kbd> + <kbd>alt</kbd> + <kbd>z</kbd></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="close-shortcuts-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast">Copied to clipboard!</div>
+
+  <!-- Supabase SDK (pinned) & Project Configuration -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+
+  <!-- ==========================================================================
+       Complete Self-Contained JavaScript Application Logic
+       ========================================================================== -->
+  <script>
+  (function() {
+    // Curated Vocabulary Dictionary
+    const COMMON_WORDS = [
+      "the", "be", "to", "of", "and", "a", "in", "that", "have", "i",
+      "it", "for", "not", "on", "with", "he", "as", "you", "do", "at",
+      "this", "but", "his", "by", "from", "they", "we", "say", "her", "she",
+      "or", "an", "will", "my", "one", "all", "would", "there", "their", "what",
+      "so", "up", "out", "if", "about", "who", "get", "which", "go", "me",
+      "when", "make", "can", "like", "time", "no", "just", "him", "know", "take",
+      "people", "into", "year", "your", "good", "some", "could", "them", "see", "other",
+      "than", "then", "now", "look", "only", "come", "its", "over", "think", "also",
+      "back", "after", "use", "two", "how", "our", "work", "first", "well", "way",
+      "even", "new", "want", "because", "any", "these", "give", "day", "most", "us",
+      "great", "between", "need", "large", "under", "never", "service", "around", "world", "place",
+      "right", "small", "number", "system", "program", "question", "work", "play", "move", "live",
+      "point", "city", "line", "cause", "much", "mean", "before", "turn", "same", "tell",
+      "follow", "came", "want", "show", "also", "around", "form", "three", "small", "set",
+      "end", "does", "another", "well", "large", "must", "big", "even", "such", "because",
+      "act", "why", "ask", "men", "change", "went", "light", "kind", "off", "need",
+      "house", "picture", "try", "us", "again", "animal", "point", "mother", "world", "near",
+      "build", "self", "earth", "father", "head", "stand", "own", "page", "should", "country",
+      "found", "answer", "school", "grow", "study", "still", "learn", "plant", "cover", "food",
+      "sun", "four", "thought", "let", "keep", "eye", "never", "last", "door", "between",
+      "city", "tree", "cross", "since", "hard", "start", "might", "story", "saw", "far",
+      "sea", "draw", "left", "late", "run", "don't", "while", "press", "close", "night",
+      "real", "life", "few", "stop", "open", "seem", "together", "next", "white", "children",
+      "begin", "got", "walk", "example", "ease", "paper", "often", "always", "music", "those",
+      "both", "mark", "book", "letter", "until", "mile", "river", "car", "feet", "care",
+      "second", "group", "carry", "took", "rain", "eat", "room", "friend", "began", "idea",
+      "color", "face", "wood", "main", "enough", "plain", "young", "ready",
+      "above", "ever", "red", "list", "though", "feel", "talk", "bird", "soon", "body",
+      "direct", "pose", "leave", "song", "measure", "state", "product", "black",
+      "short", "numeral", "class", "wind", "quest", "complete", "ship", "area", "half", "rock",
+      "order", "fire", "south", "problem", "piece", "told", "knew", "pass", "farm", "top",
+      "whole", "king", "size", "heard", "best", "hour", "better", "true", "during", "hundred",
+      "remember", "step", "early", "hold", "west", "ground", "interest", "reach", "fast",
+      "five", "sing", "listen", "table", "travel", "less", "morning", "ten", "simple",
+      "toward", "pattern", "slow", "center", "love", "person", "money", "serve",
+      "appear", "road", "map", "science", "rule", "govern", "pull", "cold", "notice",
+      "voice", "fall", "power", "fine", "certain", "fly", "unit", "lead", "dark",
+      "code", "future", "digital", "design", "create", "vision", "flow",
+      "focus", "clarity", "rhythm", "signal", "pulse", "stream", "spark", "energy",
+      "logic", "quantum", "orbit", "horizon", "nexus", "vertex", "beacon", "syntax", "craft"
+    ];
+
+    const QUOTES = [
+      { length: "short", text: "Simplicity is prerequisite for reliability.", author: "Edsger W. Dijkstra" },
+      { length: "short", text: "Make it work, make it right, make it fast.", author: "Kent Beck" },
+      { length: "short", text: "Stay hungry, stay foolish.", author: "Steve Jobs" },
+      { length: "short", text: "The secret of getting ahead is getting started.", author: "Mark Twain" },
+      { length: "short", text: "Action is the foundational key to all success.", author: "Pablo Picasso" },
+      { length: "medium", text: "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.", author: "Martin Fowler" },
+      { length: "medium", text: "Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.", author: "Antoine de Saint-Exupéry" },
+      { length: "medium", text: "First, solve the problem. Then, write the code. Do not let the tool dictate your imagination.", author: "John Johnson" },
+      { length: "medium", text: "The future belongs to those who believe in the beauty of their dreams and have the courage to pursue them.", author: "Eleanor Roosevelt" },
+      { length: "long", text: "Science is what we understand well enough to explain to a computer. Art is everything else we do. When software achieves grace, it bridges engineering and art.", author: "Donald Knuth" },
+      { length: "long", text: "We are what we repeatedly do. Excellence, then, is not an act, but a habit. Speed and precision are the natural offspring of patient practice.", author: "Will Durant" }
+    ];
+
+    // Procedural Audio Synthesizer
+    class SoundManager {
+      constructor() {
+        this.ctx = null;
+        this.soundType = localStorage.getItem("typeflow_sound") || "thock";
+        this.volume = parseFloat(localStorage.getItem("typeflow_volume") || "0.75");
+        this.muted = localStorage.getItem("typeflow_muted") === "true";
+      }
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume();
+          }
+        } catch (e) {}
+      }
+
+      setSoundType(type) {
+        this.soundType = type;
+        localStorage.setItem("typeflow_sound", type);
+        this.muted = (type === "off");
+        localStorage.setItem("typeflow_muted", this.muted.toString());
+      }
+
+      cycleSound() {
+        const types = ["thock", "clicky", "typewriter", "bubble", "arcade", "off"];
+        const currentIdx = types.indexOf(this.soundType);
+        const nextType = types[(currentIdx + 1) % types.length];
+        this.setSoundType(nextType);
+        if (nextType !== "off") this.playKey("A", false, false);
+        return nextType;
+      }
+
+      playKey(key = "", isBackspace = false, isSpace = false) {
+        if (this.muted || this.soundType === "off") return;
+        this.init();
+        if (!this.ctx) return;
+
+        const jitter = 0.94 + Math.random() * 0.12;
+        const t = this.ctx.currentTime;
+
+        switch (this.soundType) {
+          case "thock": this._playThock(t, jitter, isBackspace, isSpace); break;
+          case "clicky": this._playClicky(t, jitter, isBackspace, isSpace); break;
+          case "typewriter": this._playTypewriter(t, jitter, isBackspace, isSpace); break;
+          case "bubble": this._playBubble(t, jitter, isBackspace, isSpace); break;
+          case "arcade": this._playArcade(t, jitter, isBackspace, isSpace); break;
+          default: this._playThock(t, jitter, isBackspace, isSpace); break;
+        }
+      }
+
+      _playThock(t, jitter, isBackspace, isSpace) {
+        const baseFreq = (isSpace ? 130 : isBackspace ? 150 : 180) * jitter;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(baseFreq * 2.2, t);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.45, t + 0.045);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(450 * jitter, t);
+        filter.Q.setValueAtTime(2.0, t);
+
+        const vol = (isSpace ? this.volume * 1.2 : this.volume) * 0.85;
+        gain.gain.setValueAtTime(vol, t);
+        gain.gain.linearRampToValueAtTime(0.001, t + 0.055);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(t);
+        osc.stop(t + 0.06);
+        this._playNoise(t, 0.025, 300, vol * 0.5);
+      }
+
+      _playClicky(t, jitter, isBackspace, isSpace) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+
+        const baseFreq = (isSpace ? 900 : isBackspace ? 1100 : 1400) * jitter;
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(baseFreq * 2.4, t);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.7, t + 0.02);
+
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(2400 * jitter, t);
+        filter.Q.setValueAtTime(3.5, t);
+
+        const vol = this.volume * 0.75;
+        gain.gain.setValueAtTime(vol, t);
+        gain.gain.linearRampToValueAtTime(0.001, t + 0.035);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(t);
+        osc.stop(t + 0.04);
+        this._playNoise(t, 0.015, 3500, vol * 0.65);
+      }
+
+      _playTypewriter(t, jitter, isBackspace, isSpace) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+
+        const baseFreq = (isSpace ? 320 : isBackspace ? 420 : 540) * jitter;
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(baseFreq * 1.8, t);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.3, t + 0.04);
+
+        filter.type = "highpass";
+        filter.frequency.setValueAtTime(500, t);
+
+        const vol = this.volume * 0.8;
+        gain.gain.setValueAtTime(vol, t);
+        gain.gain.linearRampToValueAtTime(0.001, t + 0.05);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(t);
+        osc.stop(t + 0.055);
+        this._playNoise(t, 0.02, 2200, vol * 0.6);
+      }
+
+      _playBubble(t, jitter, isBackspace, isSpace) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        const startFreq = (isSpace ? 320 : isBackspace ? 380 : 440) * jitter;
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(startFreq, t);
+        osc.frequency.exponentialRampToValueAtTime(startFreq * 2.5, t + 0.035);
+
+        const vol = this.volume * 0.85;
+        gain.gain.setValueAtTime(vol, t);
+        gain.gain.linearRampToValueAtTime(0.001, t + 0.05);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(t);
+        osc.stop(t + 0.055);
+      }
+
+      _playArcade(t, jitter, isBackspace, isSpace) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        const freq = (isSpace ? 330 : isBackspace ? 440 : 587.33) * jitter;
+        osc.type = "square";
+        osc.frequency.setValueAtTime(freq, t);
+        osc.frequency.setValueAtTime(freq * 1.5, t + 0.02);
+
+        const vol = this.volume * 0.45;
+        gain.gain.setValueAtTime(vol, t);
+        gain.gain.linearRampToValueAtTime(0.001, t + 0.045);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(t);
+        osc.stop(t + 0.05);
+      }
+
+      _playNoise(t, duration, filterFreq, vol) {
+        try {
+          const bufferSize = Math.floor(this.ctx.sampleRate * duration);
+          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(filterFreq, t);
+
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(vol, t);
+          gain.gain.linearRampToValueAtTime(0.001, t + duration);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          noise.start(t);
+          noise.stop(t + duration);
+        } catch (e) {}
+      }
+
+      playError() {
+        if (this.muted || this.soundType === "off") return;
+        this.init();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(160, t);
+        osc.frequency.exponentialRampToValueAtTime(90, t + 0.08);
+
+        gain.gain.setValueAtTime(this.volume * 0.45, t);
+        gain.gain.linearRampToValueAtTime(0.001, t + 0.09);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(t);
+        osc.stop(t + 0.1);
+      }
+
+      playComplete() {
+        if (this.muted || this.soundType === "off") return;
+        this.init();
+        if (!this.ctx) return;
+
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const t = this.ctx.currentTime + idx * 0.07;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, t);
+
+          gain.gain.setValueAtTime(this.volume * 0.4, t);
+          gain.gain.linearRampToValueAtTime(0.001, t + 0.22);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(t);
+          osc.stop(t + 0.25);
+        });
+      }
+    }
+
+    const sounds = new SoundManager();
+
+    // High-DPI Canvas Performance Chart
+    class PerformanceChart {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext("2d");
+        this.data = [];
+        this.hoverIndex = -1;
+        this.setupListeners();
+      }
+
+      setupListeners() {
+        this.canvas.addEventListener("mousemove", (e) => {
+          if (!this.data || this.data.length < 2) return;
+          const rect = this.canvas.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const padding = { top: 30, right: 30, bottom: 40, left: 50 };
+          const chartWidth = rect.width - padding.left - padding.right;
+          const ratio = (x - padding.left) / chartWidth;
+          const idx = Math.round(ratio * (this.data.length - 1));
+
+          if (idx >= 0 && idx < this.data.length) {
+            this.hoverIndex = idx;
+            this.draw();
+          }
+        });
+
+        this.canvas.addEventListener("mouseleave", () => {
+          this.hoverIndex = -1;
+          this.draw();
+        });
+      }
+
+      setData(dataPoints) {
+        this.data = dataPoints;
+        this.hoverIndex = -1;
+        this.draw();
+      }
+
+      draw() {
+        const canvas = this.canvas;
+        const ctx = this.ctx;
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+
+        const width = rect.width;
+        const height = rect.height;
+
+        ctx.clearRect(0, 0, width, height);
+
+        if (!this.data || this.data.length < 2) {
+          ctx.fillStyle = "rgba(150, 150, 150, 0.4)";
+          ctx.font = "14px 'JetBrains Mono', monospace";
+          ctx.textAlign = "center";
+          ctx.fillText("Complete a test to view performance analytics", width / 2, height / 2);
+          return;
+        }
+
+        const padding = { top: 35, right: 30, bottom: 35, left: 50 };
+        const chartWidth = width - padding.left - padding.right;
+        const chartHeight = height - padding.top - padding.bottom;
+
+        let maxWpm = Math.max(...this.data.map(d => Math.max(d.wpm, d.rawWpm)), 20);
+        maxWpm = Math.ceil((maxWpm + 10) / 10) * 10;
+
+        const getX = (index) => padding.left + (index / (this.data.length - 1)) * chartWidth;
+        const getY = (wpm) => padding.top + chartHeight - (wpm / maxWpm) * chartHeight;
+
+        // Gridlines
+        const steps = 4;
+        ctx.strokeStyle = "rgba(100, 116, 139, 0.15)";
+        ctx.lineWidth = 1;
+        ctx.font = "11px 'JetBrains Mono', monospace";
+        ctx.fillStyle = "rgba(100, 116, 139, 0.8)";
+        ctx.textAlign = "right";
+
+        for (let i = 0; i <= steps; i++) {
+          const wpmVal = Math.round((maxWpm / steps) * i);
+          const y = getY(wpmVal);
+          ctx.beginPath();
+          ctx.moveTo(padding.left, y);
+          ctx.lineTo(width - padding.right, y);
+          ctx.stroke();
+          ctx.fillText(wpmVal.toString(), padding.left - 10, y + 4);
+        }
+
+        // X-axis timestamps
+        ctx.textAlign = "center";
+        const xStep = Math.max(1, Math.floor(this.data.length / 5));
+        for (let i = 0; i < this.data.length; i += xStep) {
+          const x = getX(i);
+          ctx.fillText(`${this.data[i].second}s`, x, height - padding.bottom + 18);
+        }
+        const lastX = getX(this.data.length - 1);
+        ctx.fillText(`${this.data[this.data.length - 1].second}s`, lastX, height - padding.bottom + 18);
+
+        const style = getComputedStyle(document.documentElement);
+        const primaryColor = style.getPropertyValue("--accent-primary").trim() || "#2563eb";
+        const secondaryColor = style.getPropertyValue("--text-sub").trim() || "#94a3b8";
+        const errorColor = style.getPropertyValue("--accent-error").trim() || "#dc2626";
+
+        // Gradient Fill
+        const gradient = ctx.createLinearGradient(0, padding.top, 0, height - padding.bottom);
+        gradient.addColorStop(0, "rgba(37, 99, 235, 0.2)");
+        gradient.addColorStop(1, "rgba(37, 99, 235, 0.0)");
+
+        ctx.beginPath();
+        ctx.moveTo(getX(0), getY(this.data[0].wpm));
+        for (let i = 1; i < this.data.length; i++) {
+          ctx.lineTo(getX(i), getY(this.data[i].wpm));
+        }
+        ctx.lineTo(getX(this.data.length - 1), height - padding.bottom);
+        ctx.lineTo(getX(0), height - padding.bottom);
+        ctx.closePath();
+        ctx.fillStyle = gradient;
+        ctx.fill();
+
+        // Raw WPM line
+        ctx.beginPath();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = secondaryColor;
+        ctx.lineWidth = 1.5;
+        ctx.moveTo(getX(0), getY(this.data[0].rawWpm));
+        for (let i = 1; i < this.data.length; i++) {
+          ctx.lineTo(getX(i), getY(this.data[i].rawWpm));
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Net WPM line
+        ctx.beginPath();
+        ctx.strokeStyle = primaryColor;
+        ctx.lineWidth = 2.5;
+        ctx.moveTo(getX(0), getY(this.data[0].wpm));
+        for (let i = 1; i < this.data.length; i++) {
+          ctx.lineTo(getX(i), getY(this.data[i].wpm));
+        }
+        ctx.stroke();
+
+        // Error markers
+        this.data.forEach((point, i) => {
+          if (point.errors > 0) {
+            const x = getX(i);
+            const y = getY(point.wpm);
+            ctx.beginPath();
+            ctx.arc(x, y, 4, 0, Math.PI * 2);
+            ctx.fillStyle = errorColor;
+            ctx.fill();
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+        });
+
+        // Hover tooltip
+        if (this.hoverIndex >= 0 && this.hoverIndex < this.data.length) {
+          const pt = this.data[this.hoverIndex];
+          const x = getX(this.hoverIndex);
+          const y = getY(pt.wpm);
+
+          ctx.beginPath();
+          ctx.setLineDash([2, 2]);
+          ctx.strokeStyle = "rgba(100, 116, 139, 0.4)";
+          ctx.moveTo(x, padding.top);
+          ctx.lineTo(x, height - padding.bottom);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.beginPath();
+          ctx.arc(x, y, 5, 0, Math.PI * 2);
+          ctx.fillStyle = primaryColor;
+          ctx.fill();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          const tipText1 = `${pt.second}s : ${pt.wpm} WPM (raw ${pt.rawWpm})`;
+          const tipText2 = pt.errors > 0 ? `Errors: ${pt.errors}` : "No errors";
+
+          ctx.font = "11px 'JetBrains Mono', monospace";
+          const tipWidth = Math.max(ctx.measureText(tipText1).width, ctx.measureText(tipText2).width) + 16;
+          const tipHeight = 42;
+
+          let tipX = x - tipWidth / 2;
+          tipX = Math.max(padding.left, Math.min(width - padding.right - tipWidth, tipX));
+          let tipY = y - tipHeight - 12;
+          if (tipY < padding.top) tipY = y + 16;
+
+          ctx.fillStyle = "rgba(15, 23, 42, 0.95)";
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.15)";
+          ctx.lineWidth = 1;
+          this.roundRect(ctx, tipX, tipY, tipWidth, tipHeight, 6);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#38bdf8";
+          ctx.fillText(tipText1, tipX + 8, tipY + 16);
+          ctx.fillStyle = pt.errors > 0 ? "#f87171" : "#94a3b8";
+          ctx.fillText(tipText2, tipX + 8, tipY + 32);
+        }
+      }
+
+      roundRect(ctx, x, y, width, height, radius) {
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + width - radius, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+        ctx.lineTo(x + width, y + height - radius);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        ctx.lineTo(x + radius, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+      }
+    }
+
+    // Main TypeFlow Application Engine
+    class TypeFlowApp {
+      constructor() {
+        this.mode = localStorage.getItem("typeflow_mode") || "time";
+        this.timeLimit = parseInt(localStorage.getItem("typeflow_time") || "30", 10);
+        this.wordCount = parseInt(localStorage.getItem("typeflow_words_count") || "25", 10);
+        this.quoteLength = localStorage.getItem("typeflow_quote_len") || "medium";
+        this.includePunct = localStorage.getItem("typeflow_punct") === "true";
+        this.includeNums = localStorage.getItem("typeflow_nums") === "true";
+        this.caretStyle = localStorage.getItem("typeflow_caret_style") || "line";
+        this.currentTheme = localStorage.getItem("typeflow_theme") || "slate";
+        this.customText = localStorage.getItem("typeflow_custom_text") || "The quick brown fox jumps over the lazy dog.";
+
+        this.words = [];
+        this.quoteMeta = null;
+        this.currentWordIdx = 0;
+        this.inputHistory = [];
+        this.isTestRunning = false;
+        this.isTestFinished = false;
+        this.timer = null;
+        this.elapsedSeconds = 0;
+        this.timerSecondsLeft = this.timeLimit;
+        this.totalKeystrokes = 0;
+        this.correctKeystrokes = 0;
+        this.errorCount = 0;
+        this.secondErrors = 0;
+        this.wpmTimeline = [];
+        this.zenMode = false;
+        this.repeatedWordList = null;
+
+        // Auth & Cloud State
+        this.supabase = null;
+        this.currentUser = null;
+        this.currentProfile = null;
+        this.cloudScores = [];
+        this.cloudBestWpm = 0;
+        this.lastFinishedScore = null;
+        this.authMode = "login";
+        this.activeDeleteId = null;
+        this.activeDeleteTimer = null;
+
+        this.dom = {
+          wordsInput: document.getElementById("words-input"),
+          typingContainer: document.getElementById("typing-container"),
+          wordsWrapper: document.getElementById("words-wrapper"),
+          wordsStream: document.getElementById("words-stream"),
+          caret: document.getElementById("caret"),
+          quoteCitation: document.getElementById("quote-citation"),
+          focusOverlay: document.getElementById("focus-overlay"),
+          liveTicker: document.getElementById("live-ticker"),
+          tickerCounter: document.getElementById("ticker-counter"),
+          liveWpmVal: document.getElementById("live-wpm-val"),
+          liveAccVal: document.getElementById("live-acc-val"),
+          restartBtn: document.getElementById("restart-btn"),
+          brandLogo: document.getElementById("brand-logo"),
+          configBar: document.getElementById("config-bar"),
+          togglePunct: document.getElementById("toggle-punct"),
+          toggleNums: document.getElementById("toggle-nums"),
+          subOptions: document.getElementById("sub-options"),
+          resultsContainer: document.getElementById("results-container"),
+          pbCelebration: document.getElementById("pb-celebration"),
+          resWpm: document.getElementById("res-wpm"),
+          resAcc: document.getElementById("res-acc"),
+          resRaw: document.getElementById("res-raw"),
+          resConsistency: document.getElementById("res-consistency"),
+          resCorrChars: document.getElementById("res-corr-chars"),
+          resIncorrChars: document.getElementById("res-incorr-chars"),
+          resExtraChars: document.getElementById("res-extra-chars"),
+          resMissChars: document.getElementById("res-miss-chars"),
+          resTime: document.getElementById("res-time"),
+          resTierBadge: document.getElementById("res-tier-badge"),
+          nextTestBtn: document.getElementById("next-test-btn"),
+          retryTestBtn: document.getElementById("retry-test-btn"),
+          copyResultBtn: document.getElementById("copy-result-btn"),
+          copyText: document.getElementById("copy-text"),
+          toast: document.getElementById("toast"),
+          soundCycleBtn: document.getElementById("sound-cycle-btn"),
+          soundArrowBtn: document.getElementById("sound-arrow-btn"),
+          soundLabel: document.getElementById("sound-label"),
+          soundIconSymbol: document.getElementById("sound-icon-symbol"),
+          soundDropdown: document.getElementById("sound-dropdown"),
+          soundMenu: document.getElementById("sound-menu"),
+          quickThemeToggle: document.getElementById("quick-theme-toggle"),
+          themeToggleIcon: document.getElementById("theme-toggle-icon"),
+          themeBtn: document.getElementById("theme-btn"),
+          themeLabel: document.getElementById("theme-label"),
+          themeDropdown: document.getElementById("theme-dropdown"),
+          themeMenu: document.getElementById("theme-menu"),
+          caretStyleBtn: document.getElementById("caret-style-btn"),
+          caretLabel: document.getElementById("caret-label"),
+          zenBtn: document.getElementById("zen-btn"),
+          historyBtn: document.getElementById("history-btn"),
+          headerPbBadge: document.getElementById("header-pb-badge"),
+          leaderboardBtn: document.getElementById("leaderboard-btn"),
+          authOpenBtn: document.getElementById("auth-open-btn"),
+          userMenuDropdown: document.getElementById("user-menu-dropdown"),
+          userMenuBtn: document.getElementById("user-menu-btn"),
+          headerUserInitial: document.getElementById("header-user-initial"),
+          headerUsername: document.getElementById("header-username"),
+          menuUsernameDisplay: document.getElementById("menu-username-display"),
+          menuEmailDisplay: document.getElementById("menu-email-display"),
+          menuHistoryBtn: document.getElementById("menu-history-btn"),
+          menuLeaderboardBtn: document.getElementById("menu-leaderboard-btn"),
+          logoutMenuBtn: document.getElementById("logout-menu-btn"),
+          scoreSaveStatus: document.getElementById("score-save-status"),
+          historyModal: document.getElementById("history-modal"),
+          closeHistoryModal: document.getElementById("close-history-modal"),
+          doneHistoryBtn: document.getElementById("done-history-btn"),
+          clearHistoryBtn: document.getElementById("clear-history-btn"),
+          historyLogoutBtn: document.getElementById("history-logout-btn"),
+          historyAccountBanner: document.getElementById("history-account-banner"),
+          historyAccountBannerText: document.getElementById("history-account-banner-text"),
+          historySigninBtn: document.getElementById("history-signin-btn"),
+          historyStatus: document.getElementById("history-status"),
+          historyTableBody: document.getElementById("history-table-body"),
+          historyBestWpm: document.getElementById("history-best-wpm"),
+          historyAvgWpm: document.getElementById("history-avg-wpm"),
+          historyTotalTests: document.getElementById("history-total-tests"),
+          historyAvgAcc: document.getElementById("history-avg-acc"),
+          leaderboardModal: document.getElementById("leaderboard-modal"),
+          closeLeaderboardModal: document.getElementById("close-leaderboard-modal"),
+          refreshLeaderboardBtn: document.getElementById("refresh-leaderboard-btn"),
+          doneLeaderboardBtn: document.getElementById("done-leaderboard-btn"),
+          leaderboardStatus: document.getElementById("leaderboard-status"),
+          leaderboardTableBody: document.getElementById("leaderboard-table-body"),
+          authModal: document.getElementById("auth-modal"),
+          authModalTitle: document.getElementById("auth-modal-title"),
+          closeAuthModal: document.getElementById("close-auth-modal"),
+          tabLogin: document.getElementById("tab-login"),
+          tabSignup: document.getElementById("tab-signup"),
+          authError: document.getElementById("auth-error"),
+          loginForm: document.getElementById("login-form"),
+          loginEmail: document.getElementById("login-email"),
+          loginPassword: document.getElementById("login-password"),
+          loginSubmitBtn: document.getElementById("login-submit-btn"),
+          signupForm: document.getElementById("signup-form"),
+          signupUsername: document.getElementById("signup-username"),
+          signupEmail: document.getElementById("signup-email"),
+          signupPassword: document.getElementById("signup-password"),
+          signupSubmitBtn: document.getElementById("signup-submit-btn"),
+          customModal: document.getElementById("custom-modal"),
+          closeCustomModal: document.getElementById("close-custom-modal"),
+          cancelCustomBtn: document.getElementById("cancel-custom-btn"),
+          applyCustomBtn: document.getElementById("apply-custom-btn"),
+          customTextInput: document.getElementById("custom-text-input"),
+          shortcutsBtn: document.getElementById("shortcuts-btn"),
+          shortcutsModal: document.getElementById("shortcuts-modal"),
+          closeShortcutsModal: document.getElementById("close-shortcuts-modal"),
+          closeShortcutsBtn: document.getElementById("close-shortcuts-btn"),
+          performanceChartCanvas: document.getElementById("performance-chart")
+        };
+
+        this.chart = new PerformanceChart(this.dom.performanceChartCanvas);
+        this.init();
+      }
+
+      init() {
+        this.applyTheme(this.currentTheme);
+        this.applyCaretStyle(this.caretStyle);
+        this.updateSoundUI();
+        this.updateAuthUI();
+        this.updateHeaderPB();
+        this.renderSubOptions();
+        this.setupEventListeners();
+        this.resetTest();
+        this.initSupabaseAuth();
+
+        const unlockAudio = () => {
+          sounds.init();
+          window.removeEventListener("pointerdown", unlockAudio);
+          window.removeEventListener("keydown", unlockAudio);
+        };
+        window.addEventListener("pointerdown", unlockAudio);
+        window.addEventListener("keydown", unlockAudio);
+      }
+
+      generateWordsList() {
+        if (this.repeatedWordList) {
+          const list = [...this.repeatedWordList];
+          this.repeatedWordList = null;
+          return list;
+        }
+
+        if (this.mode === "custom") {
+          const words = this.customText.trim().split(/\s+/).filter(w => w.length > 0);
+          return words.length > 0 ? words : ["no", "custom", "text", "provided"];
+        }
+
+        if (this.mode === "quote") {
+          const matchingQuotes = QUOTES.filter(q => q.length === this.quoteLength);
+          const chosen = matchingQuotes.length > 0 
+            ? matchingQuotes[Math.floor(Math.random() * matchingQuotes.length)]
+            : QUOTES[0];
+          this.quoteMeta = chosen;
+          return chosen.text.split(" ");
+        }
+
+        this.quoteMeta = null;
+        let count = 100;
+        if (this.mode === "words") count = this.wordCount;
+        else if (this.mode === "time") count = Math.max(120, Math.ceil(this.timeLimit * 3.5));
+
+        const words = [];
+        const pool = COMMON_WORDS;
+        for (let i = 0; i < count; i++) {
+          let word = pool[Math.floor(Math.random() * pool.length)];
+          if (this.includeNums && Math.random() < 0.12) {
+            word = Math.floor(Math.random() * 999).toString();
+          }
+          if (this.includePunct && word.match(/^[a-z]+$/i)) {
+            const rand = Math.random();
+            if (rand < 0.08) word = word.charAt(0).toUpperCase() + word.slice(1);
+            else if (rand < 0.16) word = `"${word}"`;
+            else if (rand < 0.24) word = `${word},`;
+            else if (rand < 0.32) word = `${word}.`;
+            else if (rand < 0.36) word = `${word}!`;
+            else if (rand < 0.40) word = `${word}?`;
+          }
+          words.push(word);
+        }
+        return words;
+      }
+
+      resetTest(repeatSameWords = false) {
+        clearInterval(this.timer);
+        this.isTestRunning = false;
+        this.isTestFinished = false;
+        this.elapsedSeconds = 0;
+        this.totalKeystrokes = 0;
+        this.correctKeystrokes = 0;
+        this.errorCount = 0;
+        this.secondErrors = 0;
+        this.wpmTimeline = [];
+        this.currentWordIdx = 0;
+
+        if (repeatSameWords && this.words.length > 0) {
+          this.repeatedWordList = [...this.words];
+        }
+
+        this.words = this.generateWordsList();
+        this.inputHistory = this.words.map(() => "");
+
+        this.dom.resultsContainer.classList.add("hidden");
+        this.dom.typingContainer.classList.remove("hidden");
+        this.dom.liveTicker.classList.remove("hidden");
+        this.dom.pbCelebration.classList.add("hidden");
+        this.dom.scoreSaveStatus.classList.add("hidden");
+        this.lastFinishedScore = null;
+        this.dom.wordsStream.style.transform = "translateY(0px)";
+
+        if (this.mode === "time") {
+          this.timerSecondsLeft = this.timeLimit;
+          this.dom.tickerCounter.textContent = this.timerSecondsLeft.toString();
+        } else if (this.mode === "words") {
+          this.dom.tickerCounter.textContent = `0/${this.words.length}`;
+        } else {
+          this.dom.tickerCounter.textContent = "0s";
+        }
+
+        this.dom.liveWpmVal.textContent = "0";
+        this.dom.liveAccVal.textContent = "100";
+
+        if (this.mode === "quote" && this.quoteMeta) {
+          this.dom.quoteCitation.textContent = `— ${this.quoteMeta.author}`;
+        } else {
+          this.dom.quoteCitation.textContent = "";
+        }
+
+        this.renderWordsDOM();
+        this.focusInput();
+        requestAnimationFrame(() => this.updateCaretPosition());
+      }
+
+      renderWordsDOM() {
+        this.dom.wordsStream.innerHTML = "";
+        const fragment = document.createDocumentFragment();
+
+        this.words.forEach((wordStr, wIdx) => {
+          const wordEl = document.createElement("div");
+          wordEl.className = "word";
+          wordEl.dataset.idx = wIdx.toString();
+
+          for (let lIdx = 0; lIdx < wordStr.length; lIdx++) {
+            const letterEl = document.createElement("span");
+            letterEl.className = "letter";
+            letterEl.textContent = wordStr[lIdx];
+            wordEl.appendChild(letterEl);
+          }
+
+          fragment.appendChild(wordEl);
+        });
+
+        this.dom.wordsStream.appendChild(fragment);
+      }
+
+      updateCaretPosition() {
+        const wordEl = this.dom.wordsStream.children[this.currentWordIdx];
+        if (!wordEl) return;
+
+        const typed = this.inputHistory[this.currentWordIdx] || "";
+        const letters = wordEl.querySelectorAll(".letter:not(.extra)");
+        const containerRect = this.dom.typingContainer.getBoundingClientRect();
+
+        let targetLeft = 0;
+        let targetTop = 0;
+        const caretHeight = 32;
+
+        if (typed.length === 0) {
+          const firstLetter = letters[0] || wordEl;
+          const rect = firstLetter.getBoundingClientRect();
+          targetLeft = rect.left - containerRect.left;
+          targetTop = rect.top - containerRect.top + (rect.height - caretHeight) / 2;
+        } else if (typed.length <= letters.length) {
+          const activeLetter = letters[typed.length - 1];
+          const rect = activeLetter.getBoundingClientRect();
+          targetLeft = rect.right - containerRect.left;
+          targetTop = rect.top - containerRect.top + (rect.height - caretHeight) / 2;
+        } else {
+          const allLetters = wordEl.querySelectorAll(".letter");
+          const lastLetter = allLetters[allLetters.length - 1] || wordEl;
+          const rect = lastLetter.getBoundingClientRect();
+          targetLeft = rect.right - containerRect.left;
+          targetTop = rect.top - containerRect.top + (rect.height - caretHeight) / 2;
+        }
+
+        this.dom.caret.style.left = `${Math.round(targetLeft)}px`;
+        this.dom.caret.style.top = `${Math.round(targetTop)}px`;
+
+        this.dom.caret.classList.add("typing");
+        clearTimeout(this.caretTypingTimeout);
+        this.caretTypingTimeout = setTimeout(() => {
+          this.dom.caret.classList.remove("typing");
+        }, 400);
+      }
+
+      scrollViewportIfNeeded() {
+        const wordEl = this.dom.wordsStream.children[this.currentWordIdx];
+        if (!wordEl) return;
+
+        const lineHeight = 48;
+        const currentTop = wordEl.offsetTop;
+
+        if (currentTop >= lineHeight * 2) {
+          const scrollY = currentTop - lineHeight;
+          this.dom.wordsStream.style.transform = `translateY(-${scrollY}px)`;
+        } else {
+          this.dom.wordsStream.style.transform = "translateY(0px)";
+        }
+      }
+
+      startTest() {
+        if (this.isTestRunning) return;
+        this.isTestRunning = true;
+        this.elapsedSeconds = 0;
+        this.wpmTimeline = [{ second: 0, wpm: 0, rawWpm: 0, errors: 0 }];
+
+        this.timer = setInterval(() => {
+          this.elapsedSeconds++;
+          if (this.mode === "time") {
+            this.timerSecondsLeft--;
+            this.dom.tickerCounter.textContent = this.timerSecondsLeft.toString();
+            if (this.timerSecondsLeft <= 0) {
+              this.finishTest();
+              return;
+            }
+          } else {
+            this.dom.tickerCounter.textContent = `${this.elapsedSeconds}s`;
+          }
+
+          const currentNetWpm = this.calculateWpm();
+          const currentRawWpm = this.calculateRawWpm();
+          this.wpmTimeline.push({
+            second: this.elapsedSeconds,
+            wpm: currentNetWpm,
+            rawWpm: currentRawWpm,
+            errors: this.secondErrors
+          });
+          this.secondErrors = 0;
+
+          this.dom.liveWpmVal.textContent = currentNetWpm.toString();
+          this.dom.liveAccVal.textContent = this.calculateAccuracy().toString();
+        }, 1000);
+      }
+
+      handleKeyDown(e) {
+        if (this.isTestFinished || this.isAnyModalOpen()) return;
+
+        if (e.key === "Tab" && e.shiftKey) {
+          e.preventDefault();
+          this.resetTest();
+          return;
+        }
+        if (e.key === "Escape") {
+          e.preventDefault();
+          this.resetTest();
+          return;
+        }
+
+        if (e.altKey || e.metaKey) return;
+        if (e.key.length > 1 && e.key !== "Backspace" && e.key !== "Enter") return;
+
+        if (!this.isTestRunning && e.key.length === 1) {
+          this.startTest();
+        }
+
+        const currentWord = this.words[this.currentWordIdx];
+        let currentInput = this.inputHistory[this.currentWordIdx] || "";
+
+        // Backspace
+        if (e.key === "Backspace") {
+          e.preventDefault();
+          if (e.ctrlKey) {
+            currentInput = "";
+          } else if (currentInput.length > 0) {
+            currentInput = currentInput.slice(0, -1);
+          } else if (this.currentWordIdx > 0) {
+            const prevInput = this.inputHistory[this.currentWordIdx - 1];
+            const prevWord = this.words[this.currentWordIdx - 1];
+            if (prevInput !== prevWord) {
+              this.currentWordIdx--;
+              currentInput = this.inputHistory[this.currentWordIdx];
+            }
+          }
+          this.inputHistory[this.currentWordIdx] = currentInput;
+          sounds.playKey("Backspace", true, false);
+          this.syncWordVisuals(this.currentWordIdx);
+          this.updateCaretPosition();
+          return;
+        }
+
+        // Spacebar or Enter
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          if (currentInput.length === 0) return;
+
+          sounds.playKey("Space", false, true);
+          this.totalKeystrokes++;
+
+          if (currentInput === currentWord) {
+            this.correctKeystrokes += currentWord.length + 1;
+          } else {
+            this.errorCount++;
+            this.secondErrors++;
+          }
+
+          this.currentWordIdx++;
+
+          if (this.mode === "words") {
+            this.dom.tickerCounter.textContent = `${this.currentWordIdx}/${this.words.length}`;
+          }
+
+          if (this.currentWordIdx >= this.words.length) {
+            this.finishTest();
+            return;
+          }
+
+          this.syncWordVisuals(this.currentWordIdx - 1);
+          this.scrollViewportIfNeeded();
+          requestAnimationFrame(() => this.updateCaretPosition());
+          return;
+        }
+
+        // Letter character
+        if (e.key.length === 1) {
+          e.preventDefault();
+          const char = e.key;
+          currentInput += char;
+          this.inputHistory[this.currentWordIdx] = currentInput;
+          this.totalKeystrokes++;
+
+          const targetChar = currentWord[currentInput.length - 1];
+          if (targetChar === char) {
+            sounds.playKey(char, false, false);
+          } else {
+            sounds.playError();
+            this.errorCount++;
+            this.secondErrors++;
+          }
+
+          this.syncWordVisuals(this.currentWordIdx);
+          requestAnimationFrame(() => this.updateCaretPosition());
+
+          if (
+            this.currentWordIdx === this.words.length - 1 &&
+            currentInput.length === currentWord.length &&
+            (this.mode === "quote" || this.mode === "custom")
+          ) {
+            this.finishTest();
+          }
+        }
+      }
+
+      syncWordVisuals(wIdx) {
+        const wordEl = this.dom.wordsStream.children[wIdx];
+        if (!wordEl) return;
+
+        const wordTarget = this.words[wIdx];
+        const typed = this.inputHistory[wIdx] || "";
+
+        const existingExtras = wordEl.querySelectorAll(".letter.extra");
+        existingExtras.forEach(el => el.remove());
+
+        const letterEls = wordEl.querySelectorAll(".letter:not(.extra)");
+
+        for (let i = 0; i < letterEls.length; i++) {
+          const letEl = letterEls[i];
+          if (i < typed.length) {
+            if (typed[i] === wordTarget[i]) {
+              letEl.className = "letter correct";
+            } else {
+              letEl.className = "letter incorrect";
+            }
+          } else {
+            letEl.className = "letter";
+          }
+        }
+
+        if (typed.length > wordTarget.length) {
+          for (let j = wordTarget.length; j < typed.length; j++) {
+            const extraSpan = document.createElement("span");
+            extraSpan.className = "letter extra";
+            extraSpan.textContent = typed[j];
+            wordEl.appendChild(extraSpan);
+          }
+        }
+      }
+
+      calculateWpm() {
+        const minutes = Math.max(this.elapsedSeconds, 1) / 60;
+        let correctCount = 0;
+        this.words.forEach((w, idx) => {
+          const typed = this.inputHistory[idx] || "";
+          for (let i = 0; i < Math.min(w.length, typed.length); i++) {
+            if (typed[i] === w[i]) correctCount++;
+          }
+          if (typed.length >= w.length && typed.slice(0, w.length) === w && idx < this.currentWordIdx) {
+            correctCount++;
+          }
+        });
+        return Math.round((correctCount / 5) / minutes);
+      }
+
+      calculateRawWpm() {
+        const minutes = Math.max(this.elapsedSeconds, 1) / 60;
+        return Math.round((this.totalKeystrokes / 5) / minutes);
+      }
+
+      calculateAccuracy() {
+        if (this.totalKeystrokes === 0) return 100;
+        let correctChars = 0;
+        this.words.forEach((w, idx) => {
+          const typed = this.inputHistory[idx] || "";
+          for (let i = 0; i < Math.min(w.length, typed.length); i++) {
+            if (typed[i] === w[i]) correctChars++;
+          }
+          if (idx < this.currentWordIdx && typed === w) correctChars++;
+        });
+        return Math.round((correctChars / this.totalKeystrokes) * 100);
+      }
+
+      calculateConsistency() {
+        if (this.wpmTimeline.length < 3) return 100;
+        const wpms = this.wpmTimeline.slice(1).map(p => p.wpm);
+        const mean = wpms.reduce((a, b) => a + b, 0) / wpms.length;
+        if (mean === 0) return 100;
+
+        const variance = wpms.reduce((sum, val) => sum + Math.pow(val - mean, 2), 0) / wpms.length;
+        const stdDev = Math.sqrt(variance);
+        const cv = (stdDev / mean) * 100;
+        return Math.max(0, Math.min(100, Math.round(100 - cv)));
+      }
+
+      finishTest() {
+        clearInterval(this.timer);
+        this.isTestRunning = false;
+        this.isTestFinished = true;
+        sounds.playComplete();
+
+        const finalWpm = this.calculateWpm();
+        const finalRaw = this.calculateRawWpm();
+        const finalAcc = this.calculateAccuracy();
+        const finalConsistency = this.calculateConsistency();
+        const duration = this.elapsedSeconds;
+
+        let corr = 0, incorr = 0, extra = 0, miss = 0;
+        this.words.forEach((target, idx) => {
+          const typed = this.inputHistory[idx] || "";
+          if (idx < this.currentWordIdx) {
+            for (let i = 0; i < target.length; i++) {
+              if (i < typed.length) {
+                if (typed[i] === target[i]) corr++;
+                else incorr++;
+              } else miss++;
+            }
+            if (typed.length > target.length) extra += (typed.length - target.length);
+          }
+        });
+
+        this.dom.resWpm.textContent = finalWpm.toString();
+        this.dom.resAcc.textContent = finalAcc.toString();
+        this.dom.resRaw.textContent = finalRaw.toString();
+        this.dom.resConsistency.textContent = finalConsistency.toString();
+        this.dom.resCorrChars.textContent = corr.toString();
+        this.dom.resIncorrChars.textContent = incorr.toString();
+        this.dom.resExtraChars.textContent = extra.toString();
+        this.dom.resMissChars.textContent = miss.toString();
+        this.dom.resTime.textContent = duration.toString();
+
+        this.dom.resTierBadge.textContent = this.getTierBadge(finalWpm);
+
+        const isPB = this.currentUser
+          ? (finalWpm > this.cloudBestWpm && finalWpm > 0)
+          : this.recordPersonalBest(finalWpm);
+        if (isPB) {
+          this.dom.pbCelebration.classList.remove("hidden");
+          if (!this.currentUser) this.updateHeaderPB();
+        } else {
+          this.dom.pbCelebration.classList.add("hidden");
+        }
+
+        const scorePayload = {
+          wpm: Math.max(0, Math.min(400, Math.round(finalWpm))),
+          accuracy: Math.max(0, Math.min(100, Number(finalAcc.toFixed(2)))),
+          raw_wpm: Math.max(0, Math.min(450, Math.round(finalRaw))),
+          mode: this.getModeDisplay().slice(0, 40)
+        };
+        this.lastFinishedScore = scorePayload;
+
+        if (this.currentUser && this.supabase) {
+          this.saveScoreToCloud(scorePayload);
+        } else {
+          this.saveTestHistory({
+            localId: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            date: new Date().toISOString(),
+            mode: scorePayload.mode,
+            wpm: scorePayload.wpm,
+            raw: scorePayload.raw_wpm,
+            accuracy: scorePayload.accuracy,
+            acc: `${scorePayload.accuracy}%`,
+            consistency: `${finalConsistency}%`
+          });
+          this.renderScoreSaveStatus(
+            "guest",
+            "Log in or sign up to save your scores and join the leaderboard.",
+            "Log In",
+            () => this.openAuthModal("login")
+          );
+        }
+
+        this.chart.setData(this.wpmTimeline);
+
+        this.dom.typingContainer.classList.add("hidden");
+        this.dom.liveTicker.classList.add("hidden");
+        this.dom.resultsContainer.classList.remove("hidden");
+      }
+
+      getTierBadge(wpm) {
+        if (wpm >= 120) return "🚀 Transcendent Typist (Top 0.5%)";
+        if (wpm >= 100) return "⚡ Grandmaster Typist (Top 2%)";
+        if (wpm >= 80) return "🏎️ Swift Specialist (Top 8%)";
+        if (wpm >= 60) return "💻 Advanced Typist (Top 20%)";
+        if (wpm >= 40) return "📈 Intermediate Typist (Average)";
+        return "🌱 Novice Practitioner";
+      }
+
+      getModeDisplay() {
+        if (this.mode === "time") return `Time ${this.timeLimit}s`;
+        if (this.mode === "words") return `Words ${this.wordCount}`;
+        if (this.mode === "quote") return `Quote (${this.quoteLength})`;
+        return "Custom";
+      }
+
+      recordPersonalBest(wpm) {
+        const pbKey = `typeflow_pb_${this.mode}_${this.mode === "time" ? this.timeLimit : this.wordCount}`;
+        const currentPb = parseInt(localStorage.getItem(pbKey) || "0", 10);
+        if (wpm > currentPb && wpm > 10) {
+          localStorage.setItem(pbKey, wpm.toString());
+          const allTime = parseInt(localStorage.getItem("typeflow_alltime_pb") || "0", 10);
+          if (wpm > allTime) localStorage.setItem("typeflow_alltime_pb", wpm.toString());
+          return true;
+        }
+        return false;
+      }
+
+      updateHeaderPB() {
+        const pb = this.currentUser
+          ? (this.cloudBestWpm || 0)
+          : parseInt(localStorage.getItem("typeflow_alltime_pb") || "0", 10);
+        this.dom.headerPbBadge.textContent = `${pb} WPM`;
+      }
+
+      getLocalHistory() {
+        let history = [];
+        try { history = JSON.parse(localStorage.getItem("typeflow_history") || "[]"); } catch { history = []; }
+        return Array.isArray(history) ? history : [];
+      }
+
+      saveLocalHistory(history) {
+        localStorage.setItem("typeflow_history", JSON.stringify(history));
+        const maxWpm = history.reduce((max, h) => Math.max(max, Number(h.wpm) || 0), 0);
+        localStorage.setItem("typeflow_alltime_pb", maxWpm.toString());
+        if (!this.currentUser) this.updateHeaderPB();
+      }
+
+      saveTestHistory(entry) {
+        const history = this.getLocalHistory();
+        history.unshift(entry);
+        if (history.length > 100) history.pop();
+        localStorage.setItem("typeflow_history", JSON.stringify(history));
+      }
+
+      formatDateTime(value) {
+        if (!value) return "—";
+        const parsed = new Date(value);
+        if (Number.isNaN(parsed.getTime())) return String(value);
+        return new Intl.DateTimeFormat(undefined, {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+          hour: "numeric",
+          minute: "2-digit"
+        }).format(parsed);
+      }
+
+      getDisplayUsername() {
+        if (this.currentProfile && this.currentProfile.username) return this.currentProfile.username;
+        if (this.currentUser && this.currentUser.user_metadata && this.currentUser.user_metadata.username) {
+          return this.currentUser.user_metadata.username;
+        }
+        if (this.currentUser && this.currentUser.email) {
+          return this.currentUser.email.split("@")[0];
+        }
+        return "Player";
+      }
+
+      // ======================================================================
+      // Supabase Authentication (Sign Up, Log In, Log Out)
+      // ======================================================================
+      async initSupabaseAuth() {
+        this.supabase = typeof window.getTypeFlowSupabase === "function"
+          ? window.getTypeFlowSupabase()
+          : null;
+        if (!this.supabase) return;
+
+        this.supabase.auth.onAuthStateChange((event, session) => {
+          // Defer async DB calls out of the auth callback to avoid SDK lock contention
+          setTimeout(() => this.handleAuthSession(session, event), 0);
+        });
+
+        try {
+          const { data, error } = await this.supabase.auth.getSession();
+          if (!error && data && data.session) {
+            await this.handleAuthSession(data.session, "INITIAL_SESSION");
+          }
+        } catch (err) {
+          console.error("[TypeFlow] Failed to restore session:", err);
+        }
+      }
+
+      async handleAuthSession(session, event) {
+        const user = session && session.user ? session.user : null;
+        const prevUserId = this.currentUser ? this.currentUser.id : null;
+        const nextUserId = user ? user.id : null;
+
+        this.currentUser = user;
+
+        if (!user) {
+          this.currentProfile = null;
+          this.cloudScores = [];
+          this.cloudBestWpm = 0;
+          if (prevUserId) this.lastFinishedScore = null;
+          this.updateAuthUI();
+          this.updateHeaderPB();
+          if (!this.dom.historyModal.classList.contains("hidden")) {
+            this.renderGuestHistory();
+          }
+          return;
+        }
+
+        if (prevUserId !== nextUserId || !this.currentProfile) {
+          await this.loadUserProfile(user);
+          await this.refreshCloudBestWpm();
+        }
+        this.updateAuthUI();
+        this.updateHeaderPB();
+
+        if (!this.dom.historyModal.classList.contains("hidden") && event !== "TOKEN_REFRESHED") {
+          this.loadCloudHistory();
+        }
+        if (!this.dom.leaderboardModal.classList.contains("hidden") && event !== "TOKEN_REFRESHED") {
+          this.loadLeaderboard();
+        }
+      }
+
+      async loadUserProfile(user) {
+        if (!this.supabase || !user) return null;
+        try {
+          let { data, error } = await this.supabase
+            .from("profiles")
+            .select("id, username")
+            .eq("id", user.id)
+            .maybeSingle();
+
+          // Brief retry in case the signup trigger just committed
+          if (!data && !error) {
+            await new Promise(resolve => setTimeout(resolve, 250));
+            const retry = await this.supabase
+              .from("profiles")
+              .select("id, username")
+              .eq("id", user.id)
+              .maybeSingle();
+            data = retry.data;
+            error = retry.error;
+          }
+
+          if (!error && data) {
+            this.currentProfile = data;
+            return data;
+          }
+        } catch (err) {
+          console.error("[TypeFlow] Could not load profile:", err);
+        }
+        return null;
+      }
+
+      async refreshCloudBestWpm() {
+        if (!this.supabase || !this.currentUser) {
+          this.cloudBestWpm = 0;
+          this.updateHeaderPB();
+          return 0;
+        }
+        try {
+          const { data, error } = await this.supabase
+            .from("scores")
+            .select("wpm")
+            .order("wpm", { ascending: false })
+            .limit(1);
+          if (!error && Array.isArray(data)) {
+            this.cloudBestWpm = data.length > 0 ? Number(data[0].wpm) || 0 : 0;
+            this.updateHeaderPB();
+          }
+        } catch (err) {
+          console.error("[TypeFlow] Could not refresh best WPM:", err);
+        }
+        return this.cloudBestWpm;
+      }
+
+      updateAuthUI() {
+        const loggedIn = Boolean(this.currentUser);
+        this.dom.authOpenBtn.classList.toggle("hidden", loggedIn);
+        this.dom.userMenuDropdown.classList.toggle("hidden", !loggedIn);
+
+        if (loggedIn) {
+          const username = this.getDisplayUsername();
+          const email = this.currentUser.email || "";
+          this.dom.headerUsername.textContent = username;
+          this.dom.headerUserInitial.textContent = username.charAt(0).toUpperCase();
+          this.dom.menuUsernameDisplay.textContent = username;
+          this.dom.menuEmailDisplay.textContent = email;
+          this.dom.historyLogoutBtn.classList.remove("hidden");
+          this.dom.clearHistoryBtn.classList.add("hidden");
+        } else {
+          this.dom.userMenuDropdown.classList.remove("open");
+          this.dom.userMenuBtn.setAttribute("aria-expanded", "false");
+          this.dom.historyLogoutBtn.classList.add("hidden");
+          this.dom.clearHistoryBtn.classList.remove("hidden");
+        }
+      }
+
+      openAuthModal(mode = "login") {
+        this.dom.userMenuDropdown.classList.remove("open");
+        this.dom.soundDropdown.classList.remove("open");
+        this.dom.themeDropdown.classList.remove("open");
+        this.switchAuthTab(mode);
+        this.showAuthError("");
+        this.dom.authModal.classList.remove("hidden");
+        setTimeout(() => {
+          if (mode === "signup") this.dom.signupUsername.focus();
+          else this.dom.loginEmail.focus();
+        }, 40);
+      }
+
+      closeAuthModal() {
+        this.dom.authModal.classList.add("hidden");
+        this.showAuthError("");
+      }
+
+      switchAuthTab(mode) {
+        this.authMode = mode === "signup" ? "signup" : "login";
+        const isSignup = this.authMode === "signup";
+        this.dom.tabLogin.classList.toggle("active", !isSignup);
+        this.dom.tabLogin.setAttribute("aria-selected", (!isSignup).toString());
+        this.dom.tabSignup.classList.toggle("active", isSignup);
+        this.dom.tabSignup.setAttribute("aria-selected", isSignup.toString());
+        this.dom.loginForm.classList.toggle("hidden", isSignup);
+        this.dom.signupForm.classList.toggle("hidden", !isSignup);
+        this.dom.authModalTitle.textContent = isSignup ? "Create Your Account" : "Log In to TypeFlow";
+        this.showAuthError("");
+      }
+
+      showAuthError(msg) {
+        if (!msg) {
+          this.dom.authError.textContent = "";
+          this.dom.authError.classList.add("hidden");
+        } else {
+          this.dom.authError.textContent = msg;
+          this.dom.authError.classList.remove("hidden");
+        }
+      }
+
+      friendlyAuthError(err) {
+        const msg = (err && err.message) ? err.message : "Something went wrong. Please try again.";
+        const lower = msg.toLowerCase();
+        if (lower.includes("invalid login credentials")) return "Incorrect email or password.";
+        if (lower.includes("user already registered")) return "An account with this email already exists. Try logging in instead.";
+        if (lower.includes("password should be at least")) return "Password must be at least 6 characters.";
+        if (lower.includes("unable to validate email") || lower.includes("invalid email")) return "Please enter a valid email address.";
+        return msg;
+      }
+
+      async handleLoginSubmit(e) {
+        e.preventDefault();
+        if (!this.supabase) {
+          this.showAuthError("Supabase is not configured. Check supabase-config.js.");
+          return;
+        }
+
+        const email = this.dom.loginEmail.value.trim();
+        const password = this.dom.loginPassword.value;
+        if (!email || !password) {
+          this.showAuthError("Please enter both your email and password.");
+          return;
+        }
+
+        this.showAuthError("");
+        this.dom.loginSubmitBtn.disabled = true;
+        this.dom.loginSubmitBtn.textContent = "Logging in...";
+
+        try {
+          const { data, error } = await this.supabase.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+
+          this.currentUser = data.user;
+          await this.loadUserProfile(data.user);
+          await this.refreshCloudBestWpm();
+          this.updateAuthUI();
+          this.dom.loginPassword.value = "";
+          this.closeAuthModal();
+          this.showToast(`Welcome back, ${this.getDisplayUsername()}!`);
+          if (!this.dom.historyModal.classList.contains("hidden")) {
+            this.loadCloudHistory();
+          }
+          if (this.isTestFinished) {
+            this.dom.scoreSaveStatus.classList.add("hidden");
+          }
+        } catch (err) {
+          this.showAuthError(this.friendlyAuthError(err));
+        } finally {
+          this.dom.loginSubmitBtn.disabled = false;
+          this.dom.loginSubmitBtn.textContent = "Log In";
+        }
+      }
+
+      async handleSignupSubmit(e) {
+        e.preventDefault();
+        if (!this.supabase) {
+          this.showAuthError("Supabase is not configured. Check supabase-config.js.");
+          return;
+        }
+
+        const username = this.dom.signupUsername.value.trim();
+        const email = this.dom.signupEmail.value.trim();
+        const password = this.dom.signupPassword.value;
+
+        if (username.length < 2 || username.length > 24) {
+          this.showAuthError("Username must be between 2 and 24 characters.");
+          this.dom.signupUsername.focus();
+          return;
+        }
+        if (!email || !email.includes("@")) {
+          this.showAuthError("Please enter a valid email address.");
+          this.dom.signupEmail.focus();
+          return;
+        }
+        if (password.length < 6) {
+          this.showAuthError("Password must be at least 6 characters.");
+          this.dom.signupPassword.focus();
+          return;
+        }
+
+        this.showAuthError("");
+        this.dom.signupSubmitBtn.disabled = true;
+        this.dom.signupSubmitBtn.textContent = "Creating account...";
+
+        try {
+          const { data, error } = await this.supabase.auth.signUp({
+            email,
+            password,
+            options: { data: { username } }
+          });
+          if (error) throw error;
+
+          if (!data || !data.session || !data.user) {
+            this.showAuthError("Account created, but no active session was returned. Check that Confirm Email is disabled in Supabase.");
+            return;
+          }
+
+          this.currentUser = data.user;
+          const profile = await this.loadUserProfile(data.user);
+          await this.refreshCloudBestWpm();
+          this.updateAuthUI();
+
+          const assignedName = (profile && profile.username) ? profile.username : username;
+          this.dom.signupPassword.value = "";
+          this.dom.signupUsername.value = "";
+          this.dom.signupEmail.value = "";
+          this.closeAuthModal();
+
+          if (assignedName.toLowerCase() !== username.toLowerCase()) {
+            this.showToast(`Account created! "${username}" was taken, so you are ${assignedName}.`);
+          } else {
+            this.showToast(`Welcome to TypeFlow, ${assignedName}!`);
+          }
+
+          if (!this.dom.historyModal.classList.contains("hidden")) {
+            this.loadCloudHistory();
+          }
+          if (this.isTestFinished) {
+            this.dom.scoreSaveStatus.classList.add("hidden");
+          }
+        } catch (err) {
+          this.showAuthError(this.friendlyAuthError(err));
+        } finally {
+          this.dom.signupSubmitBtn.disabled = false;
+          this.dom.signupSubmitBtn.textContent = "Create Account";
+        }
+      }
+
+      async handleLogout() {
+        this.dom.userMenuDropdown.classList.remove("open");
+        this.dom.userMenuBtn.setAttribute("aria-expanded", "false");
+        if (!this.supabase) return;
+
+        try {
+          const { error } = await this.supabase.auth.signOut();
+          if (error) throw error;
+          this.currentUser = null;
+          this.currentProfile = null;
+          this.cloudScores = [];
+          this.cloudBestWpm = 0;
+          this.lastFinishedScore = null;
+          this.updateAuthUI();
+          this.updateHeaderPB();
+          if (!this.dom.historyModal.classList.contains("hidden")) {
+            this.renderGuestHistory();
+          }
+          if (this.isTestFinished) {
+            this.dom.scoreSaveStatus.classList.add("hidden");
+          }
+          this.showToast("Logged out");
+        } catch (err) {
+          this.showToast("Could not log out. Please try again.");
+          console.error("[TypeFlow] Logout failed:", err);
+        }
+      }
+
+      // ======================================================================
+      // Saving Scores to Supabase
+      // ======================================================================
+      renderScoreSaveStatus(state, message, actionLabel, onAction) {
+        const el = this.dom.scoreSaveStatus;
+        el.innerHTML = "";
+        el.className = "score-save-status";
+        if (state === "saved") el.classList.add("is-saved");
+        else if (state === "error") el.classList.add("is-error");
+        else if (state === "guest") el.classList.add("is-guest");
+
+        if (state === "saving") {
+          const spin = document.createElement("span");
+          spin.className = "loading-spinner";
+          el.appendChild(spin);
+        }
+
+        const msgSpan = document.createElement("span");
+        msgSpan.textContent = message;
+        el.appendChild(msgSpan);
+
+        if (actionLabel && typeof onAction === "function") {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "inline-link-btn";
+          btn.textContent = actionLabel;
+          btn.addEventListener("click", onAction);
+          el.appendChild(btn);
+        }
+        el.classList.remove("hidden");
+      }
+
+      async saveScoreToCloud(scorePayload) {
+        if (!this.supabase || !this.currentUser) return;
+        const userIdAtSave = this.currentUser.id;
+
+        this.renderScoreSaveStatus("saving", "Saving score to your account...");
+
+        try {
+          const { data, error } = await this.supabase
+            .from("scores")
+            .insert({
+              wpm: scorePayload.wpm,
+              accuracy: scorePayload.accuracy,
+              raw_wpm: scorePayload.raw_wpm,
+              mode: scorePayload.mode
+            })
+            .select("id, wpm, accuracy, raw_wpm, mode, created_at")
+            .single();
+
+          if (error) throw error;
+
+          if (!this.currentUser || this.currentUser.id !== userIdAtSave) return;
+
+          if (scorePayload.wpm > this.cloudBestWpm) {
+            this.cloudBestWpm = scorePayload.wpm;
+            this.updateHeaderPB();
+          }
+          if (this.cloudScores.length > 0) {
+            this.cloudScores.unshift(data);
+          }
+
+          this.renderScoreSaveStatus(
+            "saved",
+            `Saved to ${this.getDisplayUsername()}'s history!`,
+            "View My History",
+            () => this.openHistoryModal()
+          );
+        } catch (err) {
+          console.error("[TypeFlow] Failed to save score:", err);
+          if (!this.currentUser || this.currentUser.id !== userIdAtSave) return;
+          this.renderScoreSaveStatus(
+            "error",
+            "Could not save this score.",
+            "Retry",
+            () => this.saveScoreToCloud(scorePayload)
+          );
+        }
+      }
+
+      renderSubOptions() {
+        this.dom.subOptions.innerHTML = "";
+        let options = [];
+
+        if (this.mode === "time") {
+          options = [{ label: "15s", val: 15 }, { label: "30s", val: 30 }, { label: "60s", val: 60 }, { label: "120s", val: 120 }];
+        } else if (this.mode === "words") {
+          options = [{ label: "10", val: 10 }, { label: "25", val: 25 }, { label: "50", val: 50 }, { label: "100", val: 100 }];
+        } else if (this.mode === "quote") {
+          options = [{ label: "short", val: "short" }, { label: "medium", val: "medium" }, { label: "long", val: "long" }];
+        } else if (this.mode === "custom") {
+          options = [{ label: "edit text", val: "edit" }];
+        }
+
+        options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.className = "pill-btn";
+          btn.textContent = opt.label;
+
+          const isActive =
+            (this.mode === "time" && this.timeLimit === opt.val) ||
+            (this.mode === "words" && this.wordCount === opt.val) ||
+            (this.mode === "quote" && this.quoteLength === opt.val);
+
+          if (isActive) btn.classList.add("active");
+
+          btn.addEventListener("click", () => {
+            if (this.mode === "custom" && opt.val === "edit") {
+              this.openCustomModal();
+              return;
+            }
+            if (this.mode === "time") {
+              this.timeLimit = opt.val;
+              localStorage.setItem("typeflow_time", opt.val.toString());
+            } else if (this.mode === "words") {
+              this.wordCount = opt.val;
+              localStorage.setItem("typeflow_words_count", opt.val.toString());
+            } else if (this.mode === "quote") {
+              this.quoteLength = opt.val;
+              localStorage.setItem("typeflow_quote_len", opt.val.toString());
+            }
+            this.renderSubOptions();
+            this.resetTest();
+          });
+
+          this.dom.subOptions.appendChild(btn);
+        });
+
+        this.dom.togglePunct.classList.toggle("active", this.includePunct);
+        this.dom.toggleNums.classList.toggle("active", this.includeNums);
+      }
+
+      applyTheme(theme) {
+        this.currentTheme = theme;
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("typeflow_theme", theme);
+
+        const themeTitles = {
+          slate: "Light Slate", cream: "Warm Cream", matcha: "Matcha Mint",
+          carbon: "Midnight Dark", cyberpunk: "Cyberpunk", nord: "Nord Glacier"
+        };
+
+        this.dom.themeLabel.textContent = themeTitles[theme] || theme;
+        this.dom.themeToggleIcon.textContent = (theme === "carbon" || theme === "cyberpunk" || theme === "nord") ? "☀️" : "🌙";
+
+        this.dom.themeMenu.querySelectorAll(".menu-item").forEach(item => {
+          item.classList.toggle("active", item.dataset.theme === theme);
+        });
+
+        if (this.chart) this.chart.draw();
+      }
+
+      toggleLightDark() {
+        const isDark = (this.currentTheme === "carbon" || this.currentTheme === "cyberpunk" || this.currentTheme === "nord");
+        this.applyTheme(isDark ? "slate" : "carbon");
+      }
+
+      applyCaretStyle(style) {
+        this.caretStyle = style;
+        localStorage.setItem("typeflow_caret_style", style);
+        this.dom.caret.className = `caret caret-${style}`;
+        this.dom.caretLabel.textContent = style.charAt(0).toUpperCase() + style.slice(1);
+      }
+
+      cycleCaretStyle() {
+        const styles = ["line", "block", "underline"];
+        const nextIdx = (styles.indexOf(this.caretStyle) + 1) % styles.length;
+        this.applyCaretStyle(styles[nextIdx]);
+        this.updateCaretPosition();
+      }
+
+      updateSoundUI() {
+        const icons = { thock: "🔊", clicky: "⚡", typewriter: "⌨️", bubble: "🫧", arcade: "👾", off: "🔇" };
+        const labels = { thock: "Thock", clicky: "Clicky", typewriter: "Typewriter", bubble: "Bubble", arcade: "Arcade", off: "Muted" };
+
+        const type = sounds.muted ? "off" : sounds.soundType;
+        this.dom.soundIconSymbol.textContent = icons[type] || "🔊";
+        this.dom.soundLabel.textContent = labels[type] || "Thock";
+
+        this.dom.soundMenu.querySelectorAll(".menu-item").forEach(item => {
+          item.classList.toggle("active", item.dataset.sound === sounds.soundType && !sounds.muted);
+        });
+      }
+
+      focusInput() {
+        this.dom.wordsInput.focus();
+        this.dom.typingContainer.classList.remove("unfocused");
+      }
+
+      showToast(msg) {
+        this.dom.toast.textContent = msg;
+        this.dom.toast.classList.remove("hidden");
+        clearTimeout(this.toastTimeout);
+        this.toastTimeout = setTimeout(() => {
+          this.dom.toast.classList.add("hidden");
+        }, 2400);
+      }
+
+      isAnyModalOpen() {
+        return (
+          !this.dom.historyModal.classList.contains("hidden") ||
+          !this.dom.leaderboardModal.classList.contains("hidden") ||
+          !this.dom.authModal.classList.contains("hidden") ||
+          !this.dom.customModal.classList.contains("hidden") ||
+          !this.dom.shortcutsModal.classList.contains("hidden")
+        );
+      }
+
+      closeTopModal() {
+        if (!this.dom.authModal.classList.contains("hidden")) this.closeAuthModal();
+        else if (!this.dom.leaderboardModal.classList.contains("hidden")) this.dom.leaderboardModal.classList.add("hidden");
+        else if (!this.dom.historyModal.classList.contains("hidden")) this.dom.historyModal.classList.add("hidden");
+        else if (!this.dom.customModal.classList.contains("hidden")) this.dom.customModal.classList.add("hidden");
+        else if (!this.dom.shortcutsModal.classList.contains("hidden")) this.dom.shortcutsModal.classList.add("hidden");
+      }
+
+      createTrashIcon() {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "2");
+        svg.setAttribute("aria-hidden", "true");
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", "M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6");
+        svg.appendChild(path);
+        return svg;
+      }
+
+      // ======================================================================
+      // My History (Cloud for logged-in users, Local for guests)
+      // ======================================================================
+      openHistoryModal() {
+        this.dom.userMenuDropdown.classList.remove("open");
+        this.dom.soundDropdown.classList.remove("open");
+        this.dom.themeDropdown.classList.remove("open");
+        this.clearDeleteConfirm();
+        this.dom.historyModal.classList.remove("hidden");
+
+        if (this.currentUser && this.supabase) {
+          this.loadCloudHistory();
+        } else {
+          this.renderGuestHistory();
+        }
+      }
+
+      setHistoryStatus(kind, message, retryFn) {
+        const el = this.dom.historyStatus;
+        el.innerHTML = "";
+        el.className = "state-banner";
+        if (!message) {
+          el.classList.add("hidden");
+          return;
+        }
+        if (kind === "loading") {
+          const sp = document.createElement("span");
+          sp.className = "loading-spinner";
+          el.appendChild(sp);
+        } else if (kind === "error") {
+          el.classList.add("is-error");
+        }
+        const txt = document.createElement("span");
+        txt.textContent = message;
+        el.appendChild(txt);
+        if (typeof retryFn === "function") {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "inline-link-btn";
+          btn.textContent = "Retry";
+          btn.addEventListener("click", retryFn);
+          el.appendChild(btn);
+        }
+      }
+
+      renderHistoryStats(items) {
+        const count = items.length;
+        this.dom.historyTotalTests.textContent = count.toString();
+
+        if (count === 0) {
+          this.dom.historyBestWpm.textContent = "0 WPM";
+          this.dom.historyAvgWpm.textContent = "0 WPM";
+          this.dom.historyAvgAcc.textContent = "0%";
+          return;
+        }
+
+        let bestWpm = 0;
+        let sumWpm = 0;
+        let sumAcc = 0;
+        let accCount = 0;
+
+        items.forEach(item => {
+          const wpm = Number(item.wpm) || 0;
+          if (wpm > bestWpm) bestWpm = wpm;
+          sumWpm += wpm;
+
+          const accVal = typeof item.accuracy === "number"
+            ? item.accuracy
+            : parseFloat(String(item.accuracy !== undefined ? item.accuracy : item.acc || "").replace("%", ""));
+          if (!Number.isNaN(accVal)) {
+            sumAcc += accVal;
+            accCount++;
+          }
+        });
+
+        const avgWpm = Math.round(sumWpm / count);
+        const avgAcc = accCount > 0 ? Math.round((sumAcc / accCount) * 10) / 10 : 0;
+
+        this.dom.historyBestWpm.textContent = `${bestWpm} WPM`;
+        this.dom.historyAvgWpm.textContent = `${avgWpm} WPM`;
+        this.dom.historyAvgAcc.textContent = `${avgAcc}%`;
+      }
+
+      clearDeleteConfirm() {
+        clearTimeout(this.activeDeleteTimer);
+        this.activeDeleteId = null;
+        this.dom.historyTableBody.querySelectorAll(".row-delete-btn.confirming").forEach(btn => {
+          btn.classList.remove("confirming");
+          btn.innerHTML = "";
+          btn.appendChild(this.createTrashIcon());
+          const span = document.createElement("span");
+          span.textContent = "Delete";
+          btn.appendChild(span);
+        });
+      }
+
+      renderHistoryTable(items, isCloud) {
+        const tbody = this.dom.historyTableBody;
+        tbody.innerHTML = "";
+
+        if (!items || items.length === 0) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 5;
+          td.className = "empty-table";
+          td.textContent = "No completed tests yet. Start typing to record your stats!";
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
+        }
+
+        items.forEach((item, index) => {
+          const tr = document.createElement("tr");
+
+          const dateTd = document.createElement("td");
+          dateTd.className = "date-cell";
+          const formattedDate = isCloud
+            ? this.formatDateTime(item.created_at)
+            : this.formatDateTime(item.date);
+          dateTd.textContent = formattedDate;
+          tr.appendChild(dateTd);
+
+          const modeTd = document.createElement("td");
+          modeTd.className = "mode-cell";
+          modeTd.textContent = item.mode || "—";
+          tr.appendChild(modeTd);
+
+          const wpmTd = document.createElement("td");
+          wpmTd.className = "wpm-cell";
+          wpmTd.textContent = `${Math.round(Number(item.wpm) || 0)}`;
+          tr.appendChild(wpmTd);
+
+          const accTd = document.createElement("td");
+          const accNum = typeof item.accuracy === "number"
+            ? item.accuracy
+            : parseFloat(String(item.accuracy !== undefined ? item.accuracy : item.acc || "0").replace("%", ""));
+          const accLabel = Number.isNaN(accNum)
+            ? (item.acc || "0%")
+            : `${Number.isInteger(accNum) ? accNum : accNum.toFixed(1)}%`;
+          accTd.textContent = accLabel;
+          tr.appendChild(accTd);
+
+          const actionTd = document.createElement("td");
+          actionTd.className = "actions-col";
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "row-delete-btn";
+          const rowKey = isCloud ? item.id : (item.localId || `idx_${index}`);
+          delBtn.setAttribute("aria-label", `Delete test from ${formattedDate}`);
+          delBtn.appendChild(this.createTrashIcon());
+          const labelSpan = document.createElement("span");
+          labelSpan.textContent = "Delete";
+          delBtn.appendChild(labelSpan);
+
+          delBtn.addEventListener("click", () => {
+            if (this.activeDeleteId !== rowKey) {
+              this.clearDeleteConfirm();
+              this.activeDeleteId = rowKey;
+              delBtn.classList.add("confirming");
+              delBtn.textContent = "Confirm?";
+              delBtn.setAttribute("aria-label", `Confirm deleting test from ${formattedDate}`);
+              this.activeDeleteTimer = setTimeout(() => this.clearDeleteConfirm(), 3500);
+              return;
+            }
+            this.clearDeleteConfirm();
+            if (isCloud) this.deleteCloudScore(item.id, delBtn);
+            else this.deleteLocalScore(index);
+          });
+
+          actionTd.appendChild(delBtn);
+          tr.appendChild(actionTd);
+          tbody.appendChild(tr);
+        });
+      }
+
+      async loadCloudHistory() {
+        this.dom.historyAccountBanner.classList.remove("hidden");
+        this.dom.historyAccountBannerText.innerHTML = "";
+        const prefix = document.createTextNode("Signed in as ");
+        const strong = document.createElement("strong");
+        strong.textContent = this.getDisplayUsername();
+        const suffix = document.createTextNode(" — showing your saved tests.");
+        this.dom.historyAccountBannerText.appendChild(prefix);
+        this.dom.historyAccountBannerText.appendChild(strong);
+        this.dom.historyAccountBannerText.appendChild(suffix);
+        this.dom.historySigninBtn.classList.add("hidden");
+
+        this.dom.historyLogoutBtn.classList.remove("hidden");
+        this.dom.clearHistoryBtn.classList.add("hidden");
+        this.dom.historyTableBody.innerHTML = "";
+        this.setHistoryStatus("loading", "Loading your tests...");
+
+        try {
+          const { data, error } = await this.supabase
+            .from("scores")
+            .select("id, wpm, accuracy, raw_wpm, mode, created_at")
+            .order("created_at", { ascending: false });
+
+          if (error) throw error;
+
+          this.cloudScores = Array.isArray(data) ? data : [];
+          this.cloudBestWpm = this.cloudScores.reduce((max, s) => Math.max(max, Number(s.wpm) || 0), 0);
+          this.updateHeaderPB();
+          this.setHistoryStatus("", "");
+          this.renderHistoryStats(this.cloudScores);
+          this.renderHistoryTable(this.cloudScores, true);
+        } catch (err) {
+          console.error("[TypeFlow] Failed to load history:", err);
+          this.setHistoryStatus("error", "Could not load your history.", () => this.loadCloudHistory());
+        }
+      }
+
+      renderGuestHistory() {
+        this.dom.historyAccountBanner.classList.remove("hidden");
+        this.dom.historyAccountBannerText.textContent = "Sign in to save your scores permanently and appear on the leaderboard.";
+        this.dom.historySigninBtn.classList.remove("hidden");
+        this.dom.historyLogoutBtn.classList.add("hidden");
+        this.dom.clearHistoryBtn.classList.remove("hidden");
+        this.setHistoryStatus("", "");
+
+        const localHistory = this.getLocalHistory();
+        this.renderHistoryStats(localHistory);
+        this.renderHistoryTable(localHistory, false);
+      }
+
+      async deleteCloudScore(scoreId, btn) {
+        if (!this.supabase || !this.currentUser) return;
+        btn.disabled = true;
+        btn.textContent = "Deleting...";
+
+        try {
+          const { error } = await this.supabase
+            .from("scores")
+            .delete()
+            .eq("id", scoreId);
+
+          if (error) throw error;
+
+          this.cloudScores = this.cloudScores.filter(s => s.id !== scoreId);
+          this.cloudBestWpm = this.cloudScores.reduce((max, s) => Math.max(max, Number(s.wpm) || 0), 0);
+          this.updateHeaderPB();
+          this.renderHistoryStats(this.cloudScores);
+          this.renderHistoryTable(this.cloudScores, true);
+          this.showToast("Test deleted");
+        } catch (err) {
+          console.error("[TypeFlow] Delete failed:", err);
+          btn.disabled = false;
+          btn.innerHTML = "";
+          btn.appendChild(this.createTrashIcon());
+          const span = document.createElement("span");
+          span.textContent = "Delete";
+          btn.appendChild(span);
+          this.showToast("Could not delete test. Please try again.");
+        }
+      }
+
+      deleteLocalScore(index) {
+        const history = this.getLocalHistory();
+        if (index < 0 || index >= history.length) return;
+        history.splice(index, 1);
+        this.saveLocalHistory(history);
+        this.renderHistoryStats(history);
+        this.renderHistoryTable(history, false);
+        this.showToast("Test deleted");
+      }
+
+      // ======================================================================
+      // Public Leaderboard (Top 10 players by best WPM — usernames only)
+      // ======================================================================
+      openLeaderboardModal() {
+        this.dom.userMenuDropdown.classList.remove("open");
+        this.dom.soundDropdown.classList.remove("open");
+        this.dom.themeDropdown.classList.remove("open");
+        this.dom.leaderboardModal.classList.remove("hidden");
+        this.loadLeaderboard();
+      }
+
+      setLeaderboardStatus(kind, message, retryFn) {
+        const el = this.dom.leaderboardStatus;
+        el.innerHTML = "";
+        el.className = "state-banner";
+        if (!message) {
+          el.classList.add("hidden");
+          return;
+        }
+        if (kind === "loading") {
+          const sp = document.createElement("span");
+          sp.className = "loading-spinner";
+          el.appendChild(sp);
+        } else if (kind === "error") {
+          el.classList.add("is-error");
+        }
+        const txt = document.createElement("span");
+        txt.textContent = message;
+        el.appendChild(txt);
+        if (typeof retryFn === "function") {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "inline-link-btn";
+          btn.textContent = "Retry";
+          btn.addEventListener("click", retryFn);
+          el.appendChild(btn);
+        }
+      }
+
+      async loadLeaderboard() {
+        if (!this.supabase && typeof window.getTypeFlowSupabase === "function") {
+          this.supabase = window.getTypeFlowSupabase();
+        }
+        if (!this.supabase) {
+          this.dom.leaderboardTableBody.innerHTML = "";
+          this.setLeaderboardStatus("error", "Supabase is not configured. Check supabase-config.js.");
+          return;
+        }
+
+        this.dom.leaderboardTableBody.innerHTML = "";
+        this.setLeaderboardStatus("loading", "Loading top 10 players...");
+
+        try {
+          const { data, error } = await this.supabase
+            .from("leaderboard")
+            .select("username, best_wpm")
+            .order("best_wpm", { ascending: false })
+            .limit(10);
+
+          if (error) throw error;
+
+          this.setLeaderboardStatus("", "");
+          const rows = Array.isArray(data) ? data : [];
+          const tbody = this.dom.leaderboardTableBody;
+          tbody.innerHTML = "";
+
+          if (rows.length === 0) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 3;
+            td.className = "empty-table";
+            td.textContent = "No scores yet — sign up and complete a test to claim #1!";
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+            return;
+          }
+
+          const myUsername = this.currentProfile && this.currentProfile.username
+            ? this.currentProfile.username.toLowerCase()
+            : null;
+
+          rows.forEach((entry, idx) => {
+            const rank = idx + 1;
+            const tr = document.createElement("tr");
+            const isMe = Boolean(myUsername && entry.username && entry.username.toLowerCase() === myUsername);
+            if (isMe) tr.classList.add("lb-row-me");
+
+            const rankTd = document.createElement("td");
+            const badge = document.createElement("span");
+            badge.className = `rank-badge${rank <= 3 ? ` rank-${rank}` : ""}`;
+            badge.textContent = `#${rank}`;
+            rankTd.appendChild(badge);
+            tr.appendChild(rankTd);
+
+            const playerTd = document.createElement("td");
+            const playerWrap = document.createElement("div");
+            playerWrap.className = "lb-player-cell";
+            const nameSpan = document.createElement("span");
+            nameSpan.textContent = entry.username;
+            playerWrap.appendChild(nameSpan);
+            if (isMe) {
+              const youPill = document.createElement("span");
+              youPill.className = "lb-you-pill";
+              youPill.textContent = "You";
+              playerWrap.appendChild(youPill);
+            }
+            playerTd.appendChild(playerWrap);
+            tr.appendChild(playerTd);
+
+            const wpmTd = document.createElement("td");
+            wpmTd.className = "lb-wpm";
+            wpmTd.textContent = `${Math.round(Number(entry.best_wpm) || 0)} WPM`;
+            tr.appendChild(wpmTd);
+
+            tbody.appendChild(tr);
+          });
+        } catch (err) {
+          console.error("[TypeFlow] Failed to load leaderboard:", err);
+          this.setLeaderboardStatus("error", "Could not load leaderboard.", () => this.loadLeaderboard());
+        }
+      }
+
+      openCustomModal() {
+        this.dom.customTextInput.value = this.customText;
+        this.dom.customModal.classList.remove("hidden");
+        setTimeout(() => this.dom.customTextInput.focus(), 50);
+      }
+
+      setupEventListeners() {
+        this.dom.wordsInput.addEventListener("keydown", (e) => this.handleKeyDown(e));
+
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            if (this.isAnyModalOpen()) {
+              e.preventDefault();
+              this.closeTopModal();
+              return;
+            }
+            this.dom.soundDropdown.classList.remove("open");
+            this.dom.themeDropdown.classList.remove("open");
+            this.dom.userMenuDropdown.classList.remove("open");
+            this.dom.userMenuBtn.setAttribute("aria-expanded", "false");
+          }
+          if (this.isAnyModalOpen()) {
+            return;
+          }
+          if (e.key === "Tab" && this.isTestFinished) {
+            e.preventDefault();
+            this.resetTest();
+            return;
+          }
+          if (e.shiftKey && e.altKey && (e.key === "Z" || e.key === "z")) {
+            this.zenMode = !this.zenMode;
+            document.body.classList.toggle("zen-active", this.zenMode);
+            return;
+          }
+          const tag = document.activeElement ? document.activeElement.tagName : "";
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+            if (document.activeElement !== this.dom.wordsInput) return;
+          }
+          if (document.activeElement !== this.dom.wordsInput) {
+            this.focusInput();
+          }
+        });
+
+        this.dom.typingContainer.addEventListener("click", () => this.focusInput());
+        this.dom.wordsInput.addEventListener("blur", () => {
+          setTimeout(() => {
+            if (document.activeElement !== this.dom.wordsInput && !this.isTestFinished && !this.isAnyModalOpen()) {
+              this.dom.typingContainer.classList.add("unfocused");
+            }
+          }, 150);
+        });
+
+        this.dom.restartBtn.addEventListener("click", () => this.resetTest());
+        this.dom.brandLogo.addEventListener("click", () => this.resetTest());
+        this.dom.nextTestBtn.addEventListener("click", () => this.resetTest());
+        this.dom.retryTestBtn.addEventListener("click", () => this.resetTest(true));
+
+        this.dom.copyResultBtn.addEventListener("click", () => {
+          const summary = `⚡ TypeFlow Result: ${this.dom.resWpm.textContent} WPM | 🎯 ${this.dom.resAcc.textContent}% Acc | ${this.dom.resTime.textContent}s (${this.getModeDisplay()}) | Raw: ${this.dom.resRaw.textContent} WPM`;
+          navigator.clipboard.writeText(summary).then(() => {
+            this.showToast("Result copied to clipboard!");
+          }).catch(() => {
+            this.showToast("Copied to clipboard!");
+          });
+        });
+
+        this.dom.configBar.querySelectorAll(".mode-section .pill-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            this.dom.configBar.querySelectorAll(".mode-section .pill-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            this.mode = btn.dataset.mode;
+            localStorage.setItem("typeflow_mode", this.mode);
+            this.renderSubOptions();
+            this.resetTest();
+          });
+        });
+
+        this.dom.togglePunct.addEventListener("click", () => {
+          this.includePunct = !this.includePunct;
+          localStorage.setItem("typeflow_punct", this.includePunct.toString());
+          this.dom.togglePunct.classList.toggle("active", this.includePunct);
+          this.resetTest();
+        });
+
+        this.dom.toggleNums.addEventListener("click", () => {
+          this.includeNums = !this.includeNums;
+          localStorage.setItem("typeflow_nums", this.includeNums.toString());
+          this.dom.toggleNums.classList.toggle("active", this.includeNums);
+          this.resetTest();
+        });
+
+        this.dom.soundCycleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          sounds.cycleSound();
+          this.updateSoundUI();
+          this.showToast(`Sound: ${this.dom.soundLabel.textContent}`);
+        });
+
+        this.dom.soundArrowBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          this.dom.soundDropdown.classList.toggle("open");
+          this.dom.themeDropdown.classList.remove("open");
+        });
+
+        this.dom.soundMenu.querySelectorAll(".menu-item").forEach(item => {
+          item.addEventListener("click", () => {
+            const soundType = item.dataset.sound;
+            sounds.setSoundType(soundType);
+            if (soundType !== "off") sounds.playKey("A", false, false);
+            this.updateSoundUI();
+            this.dom.soundDropdown.classList.remove("open");
+            this.showToast(`Sound: ${this.dom.soundLabel.textContent}`);
+          });
+        });
+
+        this.dom.quickThemeToggle.addEventListener("click", () => this.toggleLightDark());
+
+        this.dom.themeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          this.dom.themeDropdown.classList.toggle("open");
+          this.dom.soundDropdown.classList.remove("open");
+        });
+
+        this.dom.themeMenu.querySelectorAll(".menu-item").forEach(item => {
+          item.addEventListener("click", () => {
+            this.applyTheme(item.dataset.theme);
+            this.dom.themeDropdown.classList.remove("open");
+          });
+        });
+
+        this.dom.caretStyleBtn.addEventListener("click", () => this.cycleCaretStyle());
+
+        this.dom.zenBtn.addEventListener("click", () => {
+          this.zenMode = !this.zenMode;
+          document.body.classList.toggle("zen-active", this.zenMode);
+          if (this.zenMode) this.showToast("Zen Mode: UI hidden. Press Esc to restore.");
+        });
+
+        // Auth & Account UI listeners
+        this.dom.authOpenBtn.addEventListener("click", () => this.openAuthModal("login"));
+        this.dom.closeAuthModal.addEventListener("click", () => this.closeAuthModal());
+        this.dom.tabLogin.addEventListener("click", () => this.switchAuthTab("login"));
+        this.dom.tabSignup.addEventListener("click", () => this.switchAuthTab("signup"));
+        this.dom.loginForm.addEventListener("submit", (e) => this.handleLoginSubmit(e));
+        this.dom.signupForm.addEventListener("submit", (e) => this.handleSignupSubmit(e));
+
+        this.dom.userMenuBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isOpen = this.dom.userMenuDropdown.classList.toggle("open");
+          this.dom.userMenuBtn.setAttribute("aria-expanded", isOpen.toString());
+          this.dom.soundDropdown.classList.remove("open");
+          this.dom.themeDropdown.classList.remove("open");
+        });
+        this.dom.menuHistoryBtn.addEventListener("click", () => this.openHistoryModal());
+        this.dom.menuLeaderboardBtn.addEventListener("click", () => this.openLeaderboardModal());
+        this.dom.logoutMenuBtn.addEventListener("click", () => this.handleLogout());
+
+        // Leaderboard listeners (public — accessible logged in or logged out)
+        this.dom.leaderboardBtn.addEventListener("click", () => this.openLeaderboardModal());
+        this.dom.closeLeaderboardModal.addEventListener("click", () => this.dom.leaderboardModal.classList.add("hidden"));
+        this.dom.doneLeaderboardBtn.addEventListener("click", () => this.dom.leaderboardModal.classList.add("hidden"));
+        this.dom.refreshLeaderboardBtn.addEventListener("click", () => this.loadLeaderboard());
+
+        // History listeners
+        this.dom.historyBtn.addEventListener("click", () => this.openHistoryModal());
+        this.dom.closeHistoryModal.addEventListener("click", () => this.dom.historyModal.classList.add("hidden"));
+        this.dom.doneHistoryBtn.addEventListener("click", () => this.dom.historyModal.classList.add("hidden"));
+        this.dom.historySigninBtn.addEventListener("click", () => {
+          this.dom.historyModal.classList.add("hidden");
+          this.openAuthModal("login");
+        });
+        this.dom.historyLogoutBtn.addEventListener("click", () => this.handleLogout());
+        this.dom.clearHistoryBtn.addEventListener("click", () => {
+          if (this.currentUser) return;
+          if (confirm("Clear all local guest typing history?")) {
+            localStorage.removeItem("typeflow_history");
+            localStorage.removeItem("typeflow_alltime_pb");
+            this.renderGuestHistory();
+            this.updateHeaderPB();
+          }
+        });
+
+        this.dom.closeCustomModal.addEventListener("click", () => this.dom.customModal.classList.add("hidden"));
+        this.dom.cancelCustomBtn.addEventListener("click", () => this.dom.customModal.classList.add("hidden"));
+        this.dom.applyCustomBtn.addEventListener("click", () => {
+          const text = this.dom.customTextInput.value.trim();
+          if (text) {
+            this.customText = text;
+            localStorage.setItem("typeflow_custom_text", text);
+            this.dom.customModal.classList.add("hidden");
+            this.resetTest();
+          }
+        });
+
+        this.dom.shortcutsBtn.addEventListener("click", () => this.dom.shortcutsModal.classList.remove("hidden"));
+        this.dom.closeShortcutsModal.addEventListener("click", () => this.dom.shortcutsModal.classList.add("hidden"));
+        this.dom.closeShortcutsBtn.addEventListener("click", () => this.dom.shortcutsModal.classList.add("hidden"));
+
+        // Close modals on backdrop click
+        [
+          this.dom.historyModal,
+          this.dom.leaderboardModal,
+          this.dom.authModal,
+          this.dom.customModal,
+          this.dom.shortcutsModal
+        ].forEach(modal => {
+          modal.addEventListener("click", (e) => {
+            if (e.target === modal) modal.classList.add("hidden");
+          });
+        });
+
+        window.addEventListener("click", () => {
+          this.dom.soundDropdown.classList.remove("open");
+          this.dom.themeDropdown.classList.remove("open");
+          this.dom.userMenuDropdown.classList.remove("open");
+          this.dom.userMenuBtn.setAttribute("aria-expanded", "false");
+        });
+
+        window.addEventListener("resize", () => {
+          this.updateCaretPosition();
+          if (this.chart) this.chart.draw();
+        });
+      }
+    }
+
+    // Initialize application immediately
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => { window.app = new TypeFlowApp(); });
+    } else {
+      window.app = new TypeFlowApp();
+    }
+  })();
+  </script>
+</body>
+</html>

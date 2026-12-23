@@ -1,0 +1,19 @@
+{
+  "name": "TypeFlow — High-Performance Typing Speed Platform",
+  "short_name": "TypeFlow",
+  "description": "Minimalist & high-performance typing speed app with procedural mechanical keyboard audio and comprehensive analytics.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["utilities", "productivity", "education"]
+}

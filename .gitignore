@@ -1,0 +1,19 @@
+# Environment variables & secrets (NEVER commit!)
+.env
+.env.*
+!.env.example
+.vercel
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & temp
+*.log
+.system_generated/
+scratch/
+
+# Build / archives
+typeflow.zip
+deploy_test.py

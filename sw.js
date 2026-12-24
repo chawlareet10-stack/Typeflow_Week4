@@ -1,5 +1,5 @@
 // TypeFlow Service Worker for Offline Execution and PWA Installation
-const CACHE_NAME = "typeflow-v2.2";
+const CACHE_NAME = "typeflow-v2.3";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -37,8 +37,8 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
-  // Never cache cross-origin API requests (e.g. Supabase Auth / REST / CDN)
-  if (url.origin !== self.location.origin) {
+  // Never cache cross-origin API requests or our own /api/* serverless functions
+  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) {
     return;
   }
 

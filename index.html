@@ -872,7 +872,132 @@ kbd {
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
   gap: 14px;
+}
+
+.action-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.action-btn.coach-btn {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--bg-card);
+}
+
+.action-btn.coach-btn:hover:not(:disabled) {
+  background: var(--bg-input);
+  border-color: var(--accent-secondary);
+}
+
+.coach-panel {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeInResults 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.coach-panel.is-error {
+  border-color: rgba(220, 38, 38, 0.35);
+  background: rgba(220, 38, 38, 0.06);
+}
+
+.coach-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.coach-panel-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.coach-meta {
+  font-size: 12px;
+  color: var(--text-sub);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.coach-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.coach-keys-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.coach-keys-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.coach-keycaps {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.coach-keycap {
+  min-width: 38px;
+  padding: 6px 12px;
+  text-align: center;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-bottom-width: 3px;
+  color: var(--accent-error);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+.coach-tip {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent-primary);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.coach-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.coach-panel.is-error .coach-status {
+  color: var(--accent-error);
 }
 
 .action-btn {
@@ -1995,6 +2120,13 @@ body.zen-active .live-ticker {
             </svg>
             <span>Repeat Test</span>
           </button>
+          <button class="action-btn coach-btn" id="coach-btn" type="button" title="Get your 3 weakest keys and a short tip from the AI Coach">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+              <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"></path>
+            </svg>
+            <span id="coach-btn-text">Coach</span>
+          </button>
           <button class="action-btn" id="copy-result-btn" title="Copy results summary">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -2002,6 +2134,22 @@ body.zen-active .live-ticker {
             </svg>
             <span id="copy-text">Share Stats</span>
           </button>
+        </div>
+
+        <!-- AI Coach Feedback Panel -->
+        <div class="coach-panel hidden" id="coach-panel" role="region" aria-label="Typing Coach feedback">
+          <div class="coach-panel-header">
+            <span class="coach-panel-title">✨ Typing Coach</span>
+            <span class="coach-meta" id="coach-meta"></span>
+          </div>
+          <div class="coach-status hidden" id="coach-status" role="status" aria-live="polite"></div>
+          <div class="coach-body hidden" id="coach-body">
+            <div class="coach-keys-row">
+              <span class="coach-keys-label">3 weakest keys:</span>
+              <div class="coach-keycaps" id="coach-keys"></div>
+            </div>
+            <p class="coach-tip" id="coach-tip"></p>
+          </div>
         </div>
       </section>
     </main>
@@ -2796,6 +2944,9 @@ body.zen-active .live-ticker {
         this.cloudScores = [];
         this.cloudBestWpm = 0;
         this.lastFinishedScore = null;
+        this.lastCoachPayload = null;
+        this.coachAbortController = null;
+        this.isCoachLoading = false;
         this.authMode = "login";
         this.activeDeleteId = null;
         this.activeDeleteTimer = null;
@@ -2834,6 +2985,14 @@ body.zen-active .live-ticker {
           retryTestBtn: document.getElementById("retry-test-btn"),
           copyResultBtn: document.getElementById("copy-result-btn"),
           copyText: document.getElementById("copy-text"),
+          coachBtn: document.getElementById("coach-btn"),
+          coachBtnText: document.getElementById("coach-btn-text"),
+          coachPanel: document.getElementById("coach-panel"),
+          coachMeta: document.getElementById("coach-meta"),
+          coachStatus: document.getElementById("coach-status"),
+          coachBody: document.getElementById("coach-body"),
+          coachKeys: document.getElementById("coach-keys"),
+          coachTip: document.getElementById("coach-tip"),
           toast: document.getElementById("toast"),
           soundCycleBtn: document.getElementById("sound-cycle-btn"),
           soundArrowBtn: document.getElementById("sound-arrow-btn"),
@@ -3007,6 +3166,8 @@ body.zen-active .live-ticker {
         this.dom.pbCelebration.classList.add("hidden");
         this.dom.scoreSaveStatus.classList.add("hidden");
         this.lastFinishedScore = null;
+        this.lastCoachPayload = null;
+        this.resetCoachPanel();
         this.dom.wordsStream.style.transform = "translateY(0px)";
 
         if (this.mode === "time") {
@@ -3378,6 +3539,21 @@ body.zen-active .live-ticker {
         } else {
           this.dom.pbCelebration.classList.add("hidden");
         }
+
+        const lastAttemptedIdx = Math.min(
+          this.words.length - 1,
+          this.inputHistory[this.currentWordIdx] ? this.currentWordIdx : Math.max(0, this.currentWordIdx - 1)
+        );
+        const attemptedPassage = this.words.slice(0, lastAttemptedIdx + 1).join(" ").trim();
+        const attemptedTyped = this.inputHistory.slice(0, lastAttemptedIdx + 1).join(" ").trim();
+        this.lastCoachPayload = {
+          passage: attemptedPassage,
+          typed: attemptedTyped,
+          // Always computed by TypeFlow's own code — never by the AI.
+          wpm: Math.max(0, Math.min(400, Math.round(finalWpm))),
+          accuracy: Math.max(0, Math.min(100, Number(finalAcc.toFixed(2))))
+        };
+        this.resetCoachPanel();
 
         const scorePayload = {
           wpm: Math.max(0, Math.min(400, Math.round(finalWpm))),
@@ -4448,6 +4624,147 @@ body.zen-active .live-ticker {
         setTimeout(() => this.dom.customTextInput.focus(), 50);
       }
 
+      resetCoachPanel() {
+        if (this.coachAbortController) {
+          this.coachAbortController.abort();
+          this.coachAbortController = null;
+        }
+        this.isCoachLoading = false;
+        this.dom.coachBtn.disabled = false;
+        this.dom.coachBtnText.textContent = "Coach";
+        this.dom.coachPanel.classList.add("hidden");
+        this.dom.coachPanel.classList.remove("is-error");
+        this.dom.coachStatus.classList.add("hidden");
+        this.dom.coachStatus.innerHTML = "";
+        this.dom.coachBody.classList.add("hidden");
+        this.dom.coachKeys.innerHTML = "";
+        this.dom.coachTip.textContent = "";
+        this.dom.coachMeta.textContent = "";
+      }
+
+      showCoachError(message) {
+        this.dom.coachPanel.classList.remove("hidden");
+        this.dom.coachPanel.classList.add("is-error");
+        this.dom.coachBody.classList.add("hidden");
+        this.dom.coachMeta.textContent = "Stats stay calculated by TypeFlow";
+
+        const statusEl = this.dom.coachStatus;
+        statusEl.innerHTML = "";
+        statusEl.classList.remove("hidden");
+
+        const msgSpan = document.createElement("span");
+        msgSpan.textContent = message;
+        statusEl.appendChild(msgSpan);
+
+        const retryBtn = document.createElement("button");
+        retryBtn.type = "button";
+        retryBtn.className = "inline-link-btn";
+        retryBtn.textContent = "Try again";
+        retryBtn.addEventListener("click", () => this.requestTypingCoach());
+        statusEl.appendChild(retryBtn);
+      }
+
+      async requestTypingCoach() {
+        if (this.isCoachLoading) return;
+        if (!this.isTestFinished || !this.lastCoachPayload || !this.lastCoachPayload.passage) {
+          this.showToast("Finish a typing test first to get coach feedback.");
+          return;
+        }
+
+        const payload = this.lastCoachPayload;
+        this.isCoachLoading = true;
+        this.dom.coachBtn.disabled = true;
+        this.dom.coachBtnText.textContent = "Coaching...";
+
+        this.dom.coachPanel.classList.remove("hidden", "is-error");
+        this.dom.coachBody.classList.add("hidden");
+        this.dom.coachMeta.textContent = `${payload.wpm} WPM • ${payload.accuracy}% acc (app-calculated)`;
+        this.dom.coachStatus.innerHTML = "";
+        this.dom.coachStatus.classList.remove("hidden");
+        const spinner = document.createElement("span");
+        spinner.className = "loading-spinner";
+        this.dom.coachStatus.appendChild(spinner);
+        const loadingText = document.createElement("span");
+        loadingText.textContent = "Reviewing your typed passage for your 3 weakest keys...";
+        this.dom.coachStatus.appendChild(loadingText);
+
+        if (this.coachAbortController) {
+          this.coachAbortController.abort();
+        }
+        const controller = new AbortController();
+        this.coachAbortController = controller;
+
+        try {
+          const response = await fetch("/api/coach", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          });
+
+          let data = null;
+          try {
+            data = await response.json();
+          } catch {
+            data = null;
+          }
+
+          if (controller.signal.aborted || !this.isTestFinished) return;
+
+          if (!response.ok || !data || data.ok !== true) {
+            const friendlyMsg =
+              (data && typeof data.error === "string" && data.error.trim()) ||
+              "The typing coach couldn't respond right now. Your test still works — feel free to keep typing!";
+            this.showCoachError(friendlyMsg);
+            return;
+          }
+
+          // Defense-in-depth validation in the browser before displaying AI output
+          const hasValidKeys =
+            Array.isArray(data.weakestKeys) &&
+            data.weakestKeys.length === 3 &&
+            data.weakestKeys.every(k => typeof k === "string" && k.trim().length > 0 && k.trim().length <= 12);
+          const hasValidTip =
+            typeof data.tip === "string" &&
+            data.tip.trim().length >= 5 &&
+            data.tip.trim().length <= 220;
+
+          if (!hasValidKeys || !hasValidTip) {
+            this.showCoachError(
+              "The typing coach sent an unexpected reply format. Your test results are safe — try again!"
+            );
+            return;
+          }
+
+          // Render using textContent only (never innerHTML with AI output)
+          this.dom.coachKeys.innerHTML = "";
+          data.weakestKeys.forEach(keyLabel => {
+            const cap = document.createElement("kbd");
+            cap.className = "coach-keycap";
+            cap.textContent = keyLabel.trim();
+            this.dom.coachKeys.appendChild(cap);
+          });
+          this.dom.coachTip.textContent = data.tip.trim();
+          this.dom.coachMeta.textContent =
+            `${payload.wpm} WPM • ${payload.accuracy}% acc (app-calculated)`;
+          this.dom.coachStatus.classList.add("hidden");
+          this.dom.coachStatus.innerHTML = "";
+          this.dom.coachBody.classList.remove("hidden");
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+          this.showCoachError(
+            "Couldn't reach the typing coach right now. Check your connection — your typing test still works normally!"
+          );
+        } finally {
+          if (this.coachAbortController === controller) {
+            this.coachAbortController = null;
+          }
+          this.isCoachLoading = false;
+          this.dom.coachBtn.disabled = false;
+          this.dom.coachBtnText.textContent = "Coach";
+        }
+      }
+
       setupEventListeners() {
         this.dom.wordsInput.addEventListener("keydown", (e) => this.handleKeyDown(e));
 
@@ -4498,6 +4815,8 @@ body.zen-active .live-ticker {
         this.dom.brandLogo.addEventListener("click", () => this.resetTest());
         this.dom.nextTestBtn.addEventListener("click", () => this.resetTest());
         this.dom.retryTestBtn.addEventListener("click", () => this.resetTest(true));
+
+        this.dom.coachBtn.addEventListener("click", () => this.requestTypingCoach());
 
         this.dom.copyResultBtn.addEventListener("click", () => {
           const summary = `⚡ TypeFlow Result: ${this.dom.resWpm.textContent} WPM | 🎯 ${this.dom.resAcc.textContent}% Acc | ${this.dom.resTime.textContent}s (${this.getModeDisplay()}) | Raw: ${this.dom.resRaw.textContent} WPM`;

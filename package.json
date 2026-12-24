@@ -1,0 +1,24 @@
+{
+  "name": "typeflow",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Minimalist & High-Performance Typing Speed Platform with procedural switch audio and detailed analytics",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8080",
+    "build": "echo 'Static web app - no build required'",
+    "test": "node --test test/coach.test.js",
+    "compare-prompts": "node scripts/compare-prompts.mjs"
+  },
+  "keywords": [
+    "typing-test",
+    "wpm-test",
+    "typing-speed",
+    "mechanical-keyboard",
+    "monkeytype-alternative",
+    "web-audio-api",
+    "javascript"
+  ],
+  "author": "TypeFlow",
+  "license": "MIT"
+}
